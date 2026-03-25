@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-03-24T22:17:10.701Z",
+  "files": [
+    {
+      "id": "traivend-lettermark",
+      "url": "https://traivend.com/images/traivend_lettermark.png",
+      "output": "/Users/kaan_macbook/rithmic-mobile-heatmap/apps/expo-app/traivend-webinar/public/assets/branding/traivend-lettermark.png",
+      "bytes": 14592
+    },
+    {
+      "id": "community-day",
+      "url": "https://traivend.com/_next/image?url=%2Fimages%2Fcommunity-day2.avif&w=1920&q=75",
+      "output": "/Users/kaan_macbook/rithmic-mobile-heatmap/apps/expo-app/traivend-webinar/public/assets/website/community-day.avif",
+      "bytes": 371362
+    },
+    {
+      "id": "kaan-transparent",
+      "url": "https://traivend.com/_next/image?url=%2Fimages%2Fprofiles%2Fkaan-transparent.avif&w=256&q=75",
+      "output": "/Users/kaan_macbook/rithmic-mobile-heatmap/apps/expo-app/traivend-webinar/public/assets/website/kaan-transparent.avif",
+      "bytes": 6304
+    },
+    {
+      "id": "kaan-profile",
+      "url": "https://traivend.com/_next/image?url=%2Fimages%2Fprofiles%2Fkaan-2.avif&w=384&q=75",
+      "output": "/Users/kaan_macbook/rithmic-mobile-heatmap/apps/expo-app/traivend-webinar/public/assets/website/kaan-profile.avif",
+      "bytes": 8606
+    }
+  ]
+}

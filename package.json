@@ -1,0 +1,23 @@
+{
+  "name": "traivend-webinar",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "slidev slides.md --port 3030",
+    "dev:open": "slidev slides.md --port 3030 --open",
+    "build": "slidev build slides.md --base /",
+    "export:pdf": "slidev export slides.md --with-clicks --output exports/traivend-webinar.pdf",
+    "export:pptx": "slidev export slides.md --with-clicks --format pptx --output exports/traivend-webinar.pptx",
+    "export:notes": "slidev export-notes slides.md --output exports/traivend-webinar-notes.pdf",
+    "extract:assets": "node scripts/extract-pptx-assets.mjs",
+    "prepare:data": "node scripts/prepare-web-assets.mjs"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^52.14.1",
+    "@slidev/theme-default": "^0.25.0",
+    "@vueuse/motion": "^3.0.3",
+    "playwright-chromium": "^1.56.1",
+    "vue": "^3.5.18"
+  }
+}

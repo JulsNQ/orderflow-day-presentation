@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-03-24T22:17:01.473Z",
+  "projectRoot": "/Users/kaan_macbook/rithmic-mobile-heatmap/apps/expo-app/traivend-webinar",
+  "decks": [
+    {
+      "id": "webinar-masterdeck",
+      "sourcePath": "/Users/kaan_macbook/Downloads/Traivend_Webinar_3h_Masterdeck.pptx",
+      "outputDir": "/Users/kaan_macbook/rithmic-mobile-heatmap/apps/expo-app/traivend-webinar/public/assets/source/webinar-masterdeck/ppt/media",
+      "fileName": "Traivend_Webinar_3h_Masterdeck.pptx",
+      "slideCount": 47,
+      "noteCount": 47,
+      "mediaCount": 110,
+      "mediaExtensions": {
+        "unknown": 1,
+        "png": 102,
+        "jpeg": 7
+      }
+    },
+    {
+      "id": "bias-workshop",
+      "sourcePath": "/Users/kaan_macbook/Downloads/002 BIAS Workshop final 2.pptx",
+      "outputDir": "/Users/kaan_macbook/rithmic-mobile-heatmap/apps/expo-app/traivend-webinar/public/assets/source/bias-workshop/ppt/media",
+      "fileName": "002 BIAS Workshop final 2.pptx",
+      "slideCount": 14,
+      "noteCount": 0,
+      "mediaCount": 45,
+      "mediaExtensions": {
+        "png": 22,
+        "svg": 18,
+        "jpeg": 5
+      }
+    },
+    {
+      "id": "price-action-workshop",
+      "sourcePath": "/Users/kaan_macbook/Downloads/005 Price_Action_Workshop_final.pptx",
+      "outputDir": "/Users/kaan_macbook/rithmic-mobile-heatmap/apps/expo-app/traivend-webinar/public/assets/source/price-action-workshop/ppt/media",
+      "fileName": "005 Price_Action_Workshop_final.pptx",
+      "slideCount": 37,
+      "noteCount": 18,
+      "mediaCount": 86,
+      "mediaExtensions": {
+        "png": 58,
+        "svg": 28
+      }
+    },
+    {
+      "id": "marktcharakteristik-workshop",
+      "sourcePath": "/Users/kaan_macbook/Downloads/Marktcharakteristik Workshop Final animated 2.pptx",
+      "outputDir": "/Users/kaan_macbook/rithmic-mobile-heatmap/apps/expo-app/traivend-webinar/public/assets/source/marktcharakteristik-workshop/ppt/media",
+      "fileName": "Marktcharakteristik Workshop Final animated 2.pptx",
+      "slideCount": 38,
+      "noteCount": 38,
+      "mediaCount": 167,
+      "mediaExtensions": {
+        "png": 166,
+        "jpeg": 1
+      }
+    },
+    {
+      "id": "orderflow-day-2",
+      "sourcePath": "/Users/kaan_macbook/Downloads/Orderflow Day 2 Präsentation.pptx",
+      "outputDir": "/Users/kaan_macbook/rithmic-mobile-heatmap/apps/expo-app/traivend-webinar/public/assets/source/orderflow-day-2/ppt/media",
+      "fileName": "Orderflow Day 2 Präsentation.pptx",
+      "slideCount": 81,
+      "noteCount": 5,
+      "mediaCount": 310,
+      "mediaExtensions": {
+        "png": 179,
+        "svg": 105,
+        "jpg": 10,
+        "jpeg": 15,
+        "wdp": 1
+      }
+    },
+    {
+      "id": "orderflow-day-3",
+      "sourcePath": "/Users/kaan_macbook/Downloads/Orderflow Day 3.0 Präsentation 2.pptx",
+      "outputDir": "/Users/kaan_macbook/rithmic-mobile-heatmap/apps/expo-app/traivend-webinar/public/assets/source/orderflow-day-3/ppt/media",
+      "fileName": "Orderflow Day 3.0 Präsentation 2.pptx",
+      "slideCount": 51,
+      "noteCount": 2,
+      "mediaCount": 154,
+      "mediaExtensions": {
+        "wdp": 4,
+        "png": 89,
+        "jpeg": 6,
+        "jpg": 6,
+        "svg": 49
+      }
+    }
+  ]
+}

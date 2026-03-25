@@ -1,0 +1,84 @@
+{
+  "lastReviewedAt": "2026-03-24",
+  "status": "needs_prelaunch_verification",
+  "metrics": [
+    {
+      "id": "community_members",
+      "label": "Trader in der Community",
+      "display": "1.158+",
+      "source": "https://traivend.com/",
+      "usage": "early-proof, routing, close"
+    },
+    {
+      "id": "live_sessions",
+      "label": "Live-Sessions pro Woche",
+      "display": "5x / Woche",
+      "source": "https://traivend.com/",
+      "usage": "early-proof"
+    },
+    {
+      "id": "experience_years",
+      "label": "Jahre Live-Markterfahrung",
+      "display": "18+",
+      "source": "https://traivend.com/",
+      "usage": "credibility"
+    },
+    {
+      "id": "coaches",
+      "label": "Coaches / Mentoren",
+      "display": "4",
+      "source": "https://traivend.com/",
+      "usage": "credibility"
+    },
+    {
+      "id": "payouts",
+      "label": "Dokumentierte Auszahlungen",
+      "display": "über 2,4 Mio. €",
+      "source": "https://traivend.com/",
+      "usage": "proof"
+    },
+    {
+      "id": "trustpilot",
+      "label": "Trustpilot",
+      "display": "5.0 bei 497 Reviews",
+      "source": "https://www.trustpilot.com/review/traivend.com",
+      "usage": "external-proof"
+    }
+  ],
+  "productRoutes": [
+    {
+      "product": "Bias Mastery",
+      "fit": "Einsteiger und Fortgeschrittene ohne klares Marktmodell",
+      "format": "Selbststudium, Marktlogik, Bias in 5-15 Minuten",
+      "source": "https://traivend.com/produkte/bias-mastery"
+    },
+    {
+      "product": "Orderflow Mastery",
+      "fit": "Trader, die das fehlende Puzzlestück für replizierbare Entscheidungen suchen",
+      "format": "100+ Stunden, 130+ Module, Live-Spielfeldanalyse",
+      "source": "https://traivend.com/produkte/orderflow-mastery"
+    },
+    {
+      "product": "Mastermind",
+      "fit": "Fortgeschrittene mit Theorie, aber fehlender Live-Umsetzung",
+      "format": "3x Live-Trading + 1x FAQ pro Woche, 6 Monate Begleitung",
+      "source": "https://traivend.com/produkte/mastermind"
+    },
+    {
+      "product": "Bootcamp",
+      "fit": "Fortgeschrittene Trader mit Fokus auf Vor-Ort-Intensivpraxis",
+      "format": "5 Tage in Dubai, max. 15 Teilnehmer, 100% Praxisfokus",
+      "source": "https://traivend.com/trading-bootcamp"
+    }
+  ],
+  "cta": {
+    "primaryLabel": "Kostenloses Erstgespräch sichern",
+    "primaryUrl": "https://traivend.com/kontakt",
+    "spokenFallback": "traivend.com/kontakt",
+    "launchShortUrl": "TBD_BEFORE_LIVE"
+  },
+  "notes": [
+    "Alle volatilen Zahlen 24 Stunden vor dem Webinar gegen die Live-Site und Trustpilot neu pruefen.",
+    "Die Short-URL ist absichtlich offen und muss erst mit dem finalen Funnel-Ziel belegt werden."
+  ]
+}
