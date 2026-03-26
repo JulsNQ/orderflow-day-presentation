@@ -5,7 +5,7 @@ titleTemplate: '%s'
 info: |
   Traivend 3h Webinar — immersives Trading-Erlebnis
 class: text-left
-transition: fade
+transition: slide-left
 mdc: true
 colorSchema: dark
 canvasWidth: 1280
@@ -28,15 +28,16 @@ Soll-Dauer: 2 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-hook
 ---
 
-<div class="tv-panel tv-panel-lg" style="display: flex; flex-direction: column">
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:1.2rem 2rem 0.8rem">
   <div class="tv-kicker tv-kicker-center"><DeckIcon name="roadmap" :size="14" tone="soft" />Was heute passiert</div>
-  <h2 class="tv-title" style="max-width: none; text-align: center">Eine Decision Engine statt 40 Signale</h2>
-  <p class="tv-subtitle" style="margin-left: auto; margin-right: auto; text-align: center">Lesen. Filtern. Freigeben. Sonst kein Trade.</p>
-  <DecisionOrbitScene style="margin-top: 0.75rem; flex: 1" />
-  <div class="tv-contract-rail" style="margin-top: auto; padding-top: 0.8rem">
+  <h2 class="tv-title" style="max-width:none;text-align:center;font-size:2.4rem;margin-top:0.4rem">Eine Decision Engine statt 40 Signale</h2>
+  <p class="tv-subtitle" style="margin-left:auto;margin-right:auto;text-align:center;font-size:1.1rem">Lesen. Filtern. Freigeben. Sonst kein Trade.</p>
+  <DecisionOrbitScene style="flex:1;width:100%;min-height:0;margin-top:0.6rem" />
+  <div class="tv-contract-rail" style="padding-top:0.6rem;width:100%;justify-content:center">
 <span>weniger Noise</span>
 <span>klare Reihenfolge</span>
 <span>mehr Ruhe</span>
@@ -51,47 +52,45 @@ Soll-Dauer: 3 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-hook
 ---
 
-<div class="tv-two-column">
-  <div class="tv-panel tv-panel-lg">
-<div class="tv-section-band">
-      <div>
-        <div class="tv-kicker"><DeckIcon name="timing" :size="14" tone="soft" />180 Minuten Dramaturgie</div>
-        <h2 class="tv-title">Ein klarer Spannungsbogen mit bewusstem Reset</h2>
-      </div>
-      <div class="tv-overlay-badge">Presenter Rhythmus</div>
-</div>
-<div class="tv-clean-timeline">
-      <article>
-        <strong>0-35</strong>
-        <span>Hook</span>
-      </article>
-      <article>
-        <strong>35-95</strong>
-        <span>Bias</span>
-      </article>
-      <article>
-        <strong>95-145</strong>
-        <span>Price Action</span>
-      </article>
-      <article>
-        <strong>145-152</strong>
-        <span>Reset</span>
-      </article>
-      <article>
-        <strong>152-180</strong>
-        <span>Close</span>
-      </article>
-</div>
-<p class="tv-visual-quote">Wir bauen erst Orientierung, dann Timing, dann Execution.</p>
+<div style="display:flex;flex-direction:column;width:100%;height:100%;padding:1rem 2rem 0.6rem">
+  <div style="display:flex;align-items:baseline;justify-content:space-between;width:100%">
+    <div>
+      <div class="tv-kicker"><DeckIcon name="timing" :size="14" tone="soft" />180 Minuten Dramaturgie</div>
+      <h2 class="tv-title" style="max-width:none">Ein klarer Spannungsbogen mit bewusstem Reset</h2>
+    </div>
+    <div class="tv-overlay-badge">Presenter Rhythmus</div>
   </div>
-
-  <div class="tv-panel tv-panel-dark tv-panel-lg" style="display:flex;flex-direction:column">
-<div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Markt in Ebenen</div>
-<h2 class="tv-title">Vom Kontext bis zum Trigger in einem Bild</h2>
-<ParallaxMarketScene style="flex:1;min-height:280px;width:100%" />
+  <div class="tv-clean-timeline" style="width:100%;margin-top:0.6rem">
+    <article>
+      <strong>0-35</strong>
+      <span>Hook</span>
+    </article>
+    <article>
+      <strong>35-95</strong>
+      <span>Bias</span>
+    </article>
+    <article>
+      <strong>95-145</strong>
+      <span>Price Action</span>
+    </article>
+    <article>
+      <strong>145-152</strong>
+      <span>Reset</span>
+    </article>
+    <article>
+      <strong>152-180</strong>
+      <span>Close</span>
+    </article>
+  </div>
+  <p class="tv-visual-quote" style="margin-top:0.5rem;text-align:center;width:100%">Wir bauen erst Orientierung, dann Timing, dann Execution.</p>
+  <div style="flex:1;min-height:0;width:100%;display:flex;flex-direction:column;margin-top:0.5rem;border-radius:0.75rem;overflow:hidden;background:rgba(0,0,0,0.35);padding:0.8rem">
+    <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Markt in Ebenen</div>
+    <h2 class="tv-title" style="font-size:1.1rem">Vom Kontext bis zum Trigger in einem Bild</h2>
+    <ParallaxMarketScene style="flex:1;min-height:0;width:100%" />
   </div>
 </div>
 
@@ -103,67 +102,71 @@ Soll-Dauer: 2 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-hook
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="risk" :size="14" tone="soft" />Das eigentliche Problem</div>
-<h2 class="tv-title">Viele Trader drehen im selben Loop</h2>
-<ProblemLoopBoard />
-</div>
-<div class="tv-dark-band tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="roadmap" :size="14" tone="soft" />Die 3 Trading-Typen</div>
-<h2 class="tv-title">Welcher Typ bist du gerade?</h2>
-<div class="tv-check-grid" style="margin-top:1rem">
-<div class="tv-check-card">
-<h4>Reaktiv</h4>
-<p>Handelt ohne Kontext. Jede Bewegung wird als Signal gelesen.</p>
-</div>
-<div class="tv-check-card">
-<h4>Analytisch</h4>
-<p>Hat Wissen, aber zieht keine saubere Linie zur Execution.</p>
-</div>
-<div class="tv-check-card">
-<h4>Prozess-getrieben</h4>
-<p>Entscheidet nur, wenn alle Ebenen stimmen. Weniger, aber besser.</p>
-</div>
-</div>
-<div class="tv-note-line">Das Ziel: vom reaktiven zum prozess-getriebenen Trader.</div>
-</div>
+<div style="display:flex;flex-direction:column;width:100%;height:100%;padding:1rem 2rem 0.8rem">
+  <div style="text-align:center;margin-bottom:0.5rem">
+    <div class="tv-kicker tv-kicker-center"><DeckIcon name="risk" :size="14" tone="soft" />Das eigentliche Problem</div>
+    <h2 class="tv-title" style="max-width:none;text-align:center;font-size:2rem">Viele Trader drehen im selben Loop</h2>
+  </div>
+  <div style="flex:0 0 auto;max-height:40%"><ProblemLoopBoard /></div>
+  <div style="margin-top:auto">
+    <div style="display:flex;align-items:baseline;gap:0.5rem;margin-bottom:0.6rem">
+      <div class="tv-kicker"><DeckIcon name="roadmap" :size="14" tone="soft" />Die 3 Trading-Typen</div>
+      <h2 class="tv-title" style="font-size:1.1rem;margin:0">Welcher Typ bist du gerade?</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;width:100%">
+      <div class="tv-check-card" style="margin:0">
+        <h4>Reaktiv</h4>
+        <p>Handelt ohne Kontext. Jede Bewegung wird als Signal gelesen.</p>
+      </div>
+      <div class="tv-check-card" style="margin:0">
+        <h4>Analytisch</h4>
+        <p>Hat Wissen, aber zieht keine saubere Linie zur Execution.</p>
+      </div>
+      <div class="tv-check-card" style="margin:0">
+        <h4>Prozess-getrieben</h4>
+        <p>Entscheidet nur, wenn alle Ebenen stimmen. Weniger, aber besser.</p>
+      </div>
+    </div>
+    <div class="tv-note-line" style="margin-top:0.5rem;text-align:center">Das Ziel: vom reaktiven zum prozess-getriebenen Trader.</div>
+  </div>
 </div>
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-hook
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="roadmap" :size="14" tone="soft" />Unser Gegenzug</div>
-<h2 class="tv-title">Aus Aktivismus wird ein klarer Prozess</h2>
-<FlowDiagram
-:steps="[
-{ icon: 'bias', title: 'Kontext', detail: 'Wo lohnt Denken ueberhaupt?' },
-{ icon: 'market', title: 'Verhalten', detail: 'Was nimmt der Markt wirklich an?' },
-{ icon: 'orderflow', title: 'Freigabe', detail: 'Nur bestaetigte Trades bekommen Platz.' }
-]"
-:cols="1"
-/>
-<div class="tv-note-line">Ziel: weniger Trades, bessere Entscheidungen.</div>
-</div>
-<div class="tv-dark-band tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="risk" :size="14" tone="soft" />Warum Aktivismus nicht hilft</div>
-<blockquote class="tv-quote" style="margin-top:0.85rem">
+<div style="display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:1.2rem 2rem 1rem">
+  <div class="tv-kicker tv-kicker-center"><DeckIcon name="roadmap" :size="14" tone="soft" />Unser Gegenzug</div>
+  <h2 class="tv-title" style="max-width:none;text-align:center;font-size:2rem">Aus Aktivismus wird ein klarer Prozess</h2>
+  <div style="width:100%;margin-top:1rem">
+    <FlowDiagram
+      :steps="[
+        { icon: 'bias', title: 'Kontext', detail: 'Wo lohnt Denken ueberhaupt?' },
+        { icon: 'market', title: 'Verhalten', detail: 'Was nimmt der Markt wirklich an?' },
+        { icon: 'orderflow', title: 'Freigabe', detail: 'Nur bestaetigte Trades bekommen Platz.' }
+      ]"
+      :cols="3"
+    />
+  </div>
+  <div class="tv-note-line" style="margin-top:0.6rem">Ziel: weniger Trades, bessere Entscheidungen.</div>
+  <div style="margin-top:auto;width:100%;text-align:center;padding:1.5rem 3rem;background:rgba(0,0,0,0.3);border-radius:0.75rem">
+    <div class="tv-kicker tv-kicker-center"><DeckIcon name="risk" :size="14" tone="soft" />Warum Aktivismus nicht hilft</div>
+    <blockquote class="tv-quote" style="margin-top:0.6rem;font-size:1.2rem;max-width:none;text-align:center">
 Mehr Analyse fuehrt nicht automatisch zu besseren Trades —
 es braucht die richtige Reihenfolge, nicht mehr Signale.
-</blockquote>
-<div class="tv-contract-rail" style="margin-top:1rem">
+    </blockquote>
+    <div class="tv-contract-rail" style="margin-top:0.8rem;justify-content:center">
 <span>Bias</span>
 <span>Verhalten</span>
 <span>Freigabe</span>
-</div>
-</div>
+    </div>
+  </div>
 </div>
 
 <!--
@@ -174,36 +177,36 @@ Soll-Dauer: 3 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-hook
 ---
 
-<div class="tv-split-quote">
-  <div class="tv-avatar-card" style="overflow:hidden">
-<img src="/assets/selected/kaan-team.avif" alt="Kaan von Traivend" style="width:100%;height:100%;object-fit:cover;object-position:top center" />
-<div class="tv-avatar-meta">
-<div class="tv-overlay-badge">Gruender</div>
-<p class="tv-slide-note" style="margin-top:0.55rem">Live-Markttraining mit Fokus auf Struktur statt Hype.</p>
-</div>
+<div style="display:flex;width:100%;height:100%;gap:0;overflow:hidden">
+  <div style="width:70%;height:100%;position:relative;flex-shrink:0">
+    <img src="/assets/selected/kaan-team.avif" alt="Kaan von Traivend" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block" />
+    <div style="position:absolute;bottom:1.2rem;left:1.2rem;display:flex;flex-direction:column;gap:0.4rem">
+      <div class="tv-overlay-badge">Gruender</div>
+      <p class="tv-slide-note" style="margin-top:0.55rem;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,0.7)">Live-Markttraining mit Fokus auf Struktur statt Hype.</p>
+    </div>
   </div>
-
-  <div class="tv-panel tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="proof" :size="14" tone="soft" />Warum dieser Ansatz wirkt</div>
-<h2 class="tv-title">Erfahrung, Team und Live-Begleitung greifen ineinander</h2>
-<div class="tv-proof-support-grid is-three" style="margin-top:0.9rem">
-<article class="tv-proof-support-card">
-<div class="tv-review-headline"><DeckIcon name="proof" :size="16" /><strong>18+ Jahre</strong></div>
-<p>Markterfahrung im Team</p>
-</article>
-<article class="tv-proof-support-card">
-<div class="tv-review-headline"><DeckIcon name="review" :size="16" /><strong>4 Coaches</strong></div>
-<p>direkte Korrektur im Prozess</p>
-</article>
-<article class="tv-proof-support-card">
-<div class="tv-review-headline"><DeckIcon name="timing" :size="16" /><strong>5x pro Woche</strong></div>
-<p>live statt nur Theorie</p>
-</article>
-</div>
-<div class="tv-note-line">Wir zeigen keine Theorie-Show, wir zeigen eine umsetzbare Praxisstruktur.</div>
+  <div style="width:30%;display:flex;flex-direction:column;justify-content:center;padding:1.2rem 1.4rem;background:rgba(0,0,0,0.45)">
+    <div class="tv-kicker"><DeckIcon name="proof" :size="14" tone="soft" />Warum dieser Ansatz wirkt</div>
+    <h2 class="tv-title" style="font-size:1.2rem;margin-top:0.5rem">Erfahrung, Team und Live-Begleitung greifen ineinander</h2>
+    <div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:0.9rem">
+      <article class="tv-proof-support-card">
+        <div class="tv-review-headline"><DeckIcon name="proof" :size="16" /><strong>18+ Jahre</strong></div>
+        <p>Markterfahrung im Team</p>
+      </article>
+      <article class="tv-proof-support-card">
+        <div class="tv-review-headline"><DeckIcon name="review" :size="16" /><strong>4 Coaches</strong></div>
+        <p>direkte Korrektur im Prozess</p>
+      </article>
+      <article class="tv-proof-support-card">
+        <div class="tv-review-headline"><DeckIcon name="timing" :size="16" /><strong>5x pro Woche</strong></div>
+        <p>live statt nur Theorie</p>
+      </article>
+    </div>
+    <div class="tv-note-line" style="margin-top:0.8rem;font-size:0.72rem">Wir zeigen keine Theorie-Show, wir zeigen eine umsetzbare Praxisstruktur.</div>
   </div>
 </div>
 
@@ -215,63 +218,58 @@ Soll-Dauer: 3 Min.
 
 ---
 layout: proof
-transition: fade
+transition: slide-left
+class: tv-zone-hook
 ---
 
-<div class="tv-panel tv-panel-lg">
-<div class="tv-section-band">
-<div>
-<div class="tv-kicker"><DeckIcon name="proof" :size="14" tone="soft" />Frueher Proof</div>
-<h2 class="tv-title">Traivend in Zahlen</h2>
-</div>
-<div class="tv-overlay-badge">Stand 24.03.2026 pruefen vor Livegang</div>
-</div>
-<div class="tv-proof-hero-grid">
-<div class="tv-proof-hero">
-<div class="tv-kicker"><DeckIcon name="proof" :size="14" tone="soft" />Hauptmetrik</div>
-<div class="tv-proof-number">
+<div style="display:flex;width:100%;height:100%;gap:1.2rem;padding:1.2rem 2rem;align-items:stretch">
+  <div style="width:50%;display:flex;flex-direction:column;justify-content:center;background:rgba(0,0,0,0.3);border-radius:0.75rem;padding:1.5rem 2rem">
+    <div class="tv-kicker"><DeckIcon name="proof" :size="14" tone="soft" />Frueher Proof</div>
+    <h2 class="tv-title" style="font-size:1.4rem">Traivend in Zahlen</h2>
+    <div class="tv-overlay-badge" style="margin-top:0.4rem;align-self:flex-start">Stand 24.03.2026 pruefen vor Livegang</div>
+    <div class="tv-kicker" style="margin-top:1.2rem"><DeckIcon name="proof" :size="14" tone="soft" />Hauptmetrik</div>
+    <div class="tv-proof-number" style="font-size:2.6rem;margin-top:0.3rem">
 ueber 2,4 Mio. €
-<small>dokumentierte Auszahlungen als sichtbarer Ergebnisanker</small>
+<small style="display:block;font-size:0.8rem;margin-top:0.3rem">dokumentierte Auszahlungen als sichtbarer Ergebnisanker</small>
+    </div>
+    <div style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.38rem">
+      <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.72rem;color:var(--tv-text-soft)">
+        <span style="flex-shrink:0;width:4rem">2,4 Mio.</span>
+        <div style="flex:1;height:0.55rem;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden">
+          <div style="width:92%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--tv-carrot),var(--tv-mustard));animation:tv-rise 1.2s both"></div>
+        </div>
+        <span style="color:var(--tv-carrot);font-weight:700">EUR+</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.72rem;color:var(--tv-text-soft)">
+        <span style="flex-shrink:0;width:4rem">1.158+</span>
+        <div style="flex:1;height:0.55rem;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden">
+          <div style="width:76%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--tv-jasper),var(--tv-carrot));animation:tv-rise 1.4s both"></div>
+        </div>
+        <span style="color:var(--tv-mustard);font-weight:700">Trader</span>
+      </div>
+    </div>
+    <div class="tv-note-line" style="margin-top:0.5rem">Sichtbare Umsetzung, kein Marketing.</div>
+  </div>
+  <div style="width:50%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0.8rem">
+    <article class="tv-proof-support-card" style="display:flex;flex-direction:column;justify-content:center;margin:0;border-radius:0.75rem;padding:1rem">
+      <div class="tv-review-headline"><DeckIcon name="community" :size="16" /><strong>1.158+ Trader</strong></div>
+      <p>aktive Community statt stiller Videobibliothek</p>
+    </article>
+    <article class="tv-proof-support-card" style="display:flex;flex-direction:column;justify-content:center;margin:0;border-radius:0.75rem;padding:1rem">
+      <div class="tv-review-headline"><DeckIcon name="timing" :size="16" /><strong>5x / Woche live</strong></div>
+      <p>laufender Marktbezug statt einmaliger Kurslogik</p>
+    </article>
+    <article class="tv-proof-support-card" style="display:flex;flex-direction:column;justify-content:center;margin:0;border-radius:0.75rem;padding:1rem">
+      <div class="tv-review-headline"><DeckIcon name="proof" :size="16" /><strong>18+ Jahre</strong></div>
+      <p>Markterfahrung im Team als Operating-Rueckgrat</p>
+    </article>
+    <article class="tv-proof-support-card" style="display:flex;flex-direction:column;justify-content:center;margin:0;border-radius:0.75rem;padding:1rem">
+      <div class="tv-review-headline"><DeckIcon name="review" :size="16" /><strong>4 Coaches</strong></div>
+      <p>enge Begleitung statt Ein-Mann-Massenkurs</p>
+    </article>
+  </div>
 </div>
-<div style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.38rem">
-<div style="display:flex;align-items:center;gap:0.6rem;font-size:0.72rem;color:var(--tv-text-soft)">
-<span style="flex-shrink:0;width:4rem">2,4 Mio.</span>
-<div style="flex:1;height:0.55rem;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden">
-<div style="width:92%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--tv-carrot),var(--tv-mustard));animation:tv-rise 1.2s both"></div>
-</div>
-<span style="color:var(--tv-carrot);font-weight:700">EUR+</span>
-</div>
-<div style="display:flex;align-items:center;gap:0.6rem;font-size:0.72rem;color:var(--tv-text-soft)">
-<span style="flex-shrink:0;width:4rem">1.158+</span>
-<div style="flex:1;height:0.55rem;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden">
-<div style="width:76%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--tv-jasper),var(--tv-carrot));animation:tv-rise 1.4s both"></div>
-</div>
-<span style="color:var(--tv-mustard);font-weight:700">Trader</span>
-</div>
-</div>
-<div class="tv-note-line" style="margin-top:0.5rem">Sichtbare Umsetzung, kein Marketing.</div>
-</div>
-<div class="tv-proof-support-grid">
-<article class="tv-proof-support-card">
-<div class="tv-review-headline"><DeckIcon name="community" :size="16" /><strong>1.158+ Trader</strong></div>
-<p>aktive Community statt stiller Videobibliothek</p>
-</article>
-<article class="tv-proof-support-card">
-<div class="tv-review-headline"><DeckIcon name="timing" :size="16" /><strong>5x / Woche live</strong></div>
-<p>laufender Marktbezug statt einmaliger Kurslogik</p>
-</article>
-<article class="tv-proof-support-card">
-<div class="tv-review-headline"><DeckIcon name="proof" :size="16" /><strong>18+ Jahre</strong></div>
-<p>Markterfahrung im Team als Operating-Rueckgrat</p>
-</article>
-<article class="tv-proof-support-card">
-<div class="tv-review-headline"><DeckIcon name="review" :size="16" /><strong>4 Coaches</strong></div>
-<p>enge Begleitung statt Ein-Mann-Massenkurs</p>
-</article>
-</div>
-</div>
-<div class="tv-note-line">Das System lebt bereits im echten Markt und in echter Betreuung.</div>
-</div>
+<div class="tv-note-line" style="position:absolute;bottom:0.6rem;left:2rem;right:2rem;text-align:center">Das System lebt bereits im echten Markt und in echter Betreuung.</div>
 
 <!--
 Ziel: Proof frueh und dosiert setzen.
@@ -283,12 +281,13 @@ CTA/Loop: Rueckfuehrung auf den Lernpfad.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-hook
 ---
 
-<div class="tv-panel tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Traivend-DNA</div>
-<h2 class="tv-title">Das System basiert auf drei Dingen</h2>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;text-align:center">
+<div class="tv-kicker tv-kicker-center"><DeckIcon name="market" :size="14" tone="soft" />Traivend-DNA</div>
+<h2 class="tv-title" style="max-width:none;text-align:center">Das System basiert auf drei Dingen</h2>
 <div class="tv-pillars" style="margin-top:0.9rem">
 <div class="tv-pillar">
 <h4>Logik vor Magie</h4>
@@ -315,53 +314,54 @@ CTA/Loop: Vorbereitung auf Lernvertrag.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-hook
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="roadmap" :size="14" tone="soft" />Lernvertrag</div>
-<h2 class="tv-title">Mit diesem Raster gehst du heute raus</h2>
-<div class="tv-check-grid" style="margin-top:1.1rem">
-<div class="tv-check-card">
-<h4>Bias lesen</h4>
-<p>Groesseren Kontext auswerten, bevor Entry relevant wird.</p>
-</div>
-<div class="tv-check-card">
-<h4>Marktcharakteristik</h4>
-<p>Dominante Marktdynamik bestimmen und Modell ausrichten.</p>
-</div>
-<div class="tv-check-card">
-<h4>Price Action</h4>
-<p>Erwartung am Level praezisieren, bevor Orderflow kommt.</p>
-</div>
-<div class="tv-check-card">
-<h4>A++ Umfeld</h4>
-<p>Reproduzierbares Modell, wann ein A++-Setup entsteht.</p>
-</div>
-</div>
-<div class="tv-proof-support-grid" style="margin-top: 0.78rem">
-<article class="tv-proof-support-card">
-<div class="tv-review-headline"><DeckIcon name="proof" :size="15" /><strong>A++-Filter</strong></div>
-<p>Bias, Verhalten und Freigabe muessen gleichzeitig stimmen.</p>
-</article>
-<article class="tv-proof-support-card">
-<div class="tv-review-headline"><DeckIcon name="review" :size="15" /><strong>Review-Fokus</strong></div>
-<p>Bewertet wird die Entscheidungskette, nicht nur das Ergebnis.</p>
-</article>
-</div>
-</div>
-<div class="tv-dark-band tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="bias" :size="14" tone="soft" />Wichtig</div>
-<h3 style="font-size:1.42rem;margin-top:0.62rem">Wir suchen heute keine 20 Trades.</h3>
-<p style="margin-top:0.66rem;font-size:0.86rem;color:rgba(253,247,239,0.8)">
+<div style="display:flex;flex-direction:column;width:100%;height:100%;padding:0.8rem 2rem 0">
+  <div style="text-align:center;margin-bottom:0.5rem">
+    <div class="tv-kicker tv-kicker-center"><DeckIcon name="roadmap" :size="14" tone="soft" />Lernvertrag</div>
+    <h2 class="tv-title" style="max-width:none;text-align:center;font-size:1.6rem">Mit diesem Raster gehst du heute raus</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0.7rem;width:100%">
+    <div class="tv-check-card" style="margin:0">
+      <h4>Bias lesen</h4>
+      <p>Groesseren Kontext auswerten, bevor Entry relevant wird.</p>
+    </div>
+    <div class="tv-check-card" style="margin:0">
+      <h4>Marktcharakteristik</h4>
+      <p>Dominante Marktdynamik bestimmen und Modell ausrichten.</p>
+    </div>
+    <div class="tv-check-card" style="margin:0">
+      <h4>Price Action</h4>
+      <p>Erwartung am Level praezisieren, bevor Orderflow kommt.</p>
+    </div>
+    <div class="tv-check-card" style="margin:0">
+      <h4>A++ Umfeld</h4>
+      <p>Reproduzierbares Modell, wann ein A++-Setup entsteht.</p>
+    </div>
+  </div>
+  <div style="display:flex;gap:0.7rem;margin-top:0.5rem;width:100%">
+    <article class="tv-proof-support-card" style="flex:1;margin:0">
+      <div class="tv-review-headline"><DeckIcon name="proof" :size="15" /><strong>A++-Filter</strong></div>
+      <p>Bias, Verhalten und Freigabe muessen gleichzeitig stimmen.</p>
+    </article>
+    <article class="tv-proof-support-card" style="flex:1;margin:0">
+      <div class="tv-review-headline"><DeckIcon name="review" :size="15" /><strong>Review-Fokus</strong></div>
+      <p>Bewertet wird die Entscheidungskette, nicht nur das Ergebnis.</p>
+    </article>
+  </div>
+  <div style="flex:1;width:calc(100% + 4rem);margin-left:-2rem;margin-top:0.6rem;padding:0.8rem 2rem;background:rgba(0,0,0,0.4);display:flex;flex-direction:column;justify-content:center">
+    <div class="tv-kicker"><DeckIcon name="bias" :size="14" tone="soft" />Wichtig</div>
+    <h3 style="font-size:1.42rem;margin-top:0.4rem">Wir suchen heute keine 20 Trades.</h3>
+    <p style="margin-top:0.4rem;font-size:0.86rem;color:rgba(253,247,239,0.8)">
 Wir suchen ein klares Modell dafuer, wann ueberhaupt ein A++-Umfeld da ist.
-</p>
-<ExecutionPhases />
-<p class="tv-note-line" style="margin-top:auto">
+    </p>
+    <ExecutionPhases />
+    <p class="tv-note-line" style="margin-top:0.4rem">
 Qualitaet vor Frequenz — das ist die einzige Metrik, die im Review zaehlt.
-</p>
-</div>
+    </p>
+  </div>
 </div>
 
 <!--
@@ -373,7 +373,8 @@ Soll-Dauer: 2 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-up
+class: tv-zone-bias
 ---
 
 <div class="tv-two-column">
@@ -422,12 +423,13 @@ Soll-Dauer: 4 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-up
+class: tv-zone-bias
 ---
 
-<div class="tv-panel tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="bias" :size="14" tone="soft" />Die drei Arbeitsbausteine</div>
-<h2 class="tv-title">So denken wir uns von oben nach unten in den Trade</h2>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;text-align:center">
+<div class="tv-kicker tv-kicker-center"><DeckIcon name="bias" :size="14" tone="soft" />Die drei Arbeitsbausteine</div>
+<h2 class="tv-title" style="max-width:none;text-align:center">So denken wir uns von oben nach unten in den Trade</h2>
 <div class="tv-pillars" style="margin-top:1.1rem">
 <div class="tv-pillar">
 <div class="tv-overlay-badge" style="margin-bottom:0.72rem">Layer 1</div>
@@ -456,7 +458,8 @@ Soll-Dauer: 3 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-up
+class: tv-zone-bias
 ---
 
 <div class="tv-two-column">
@@ -506,7 +509,8 @@ Soll-Dauer: 3 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-up
+class: tv-zone-bias
 ---
 
 <div class="tv-two-column">
@@ -560,7 +564,8 @@ Soll-Dauer: 3 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-up
+class: tv-zone-bias
 ---
 
 <div class="tv-two-column">
@@ -591,7 +596,8 @@ Soll-Dauer: 4 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-up
+class: tv-zone-bias
 ---
 
 <div class="tv-panel tv-panel-lg">
@@ -609,7 +615,7 @@ transition: fade
 </div>
 <div>
 <div class="tv-image-frame tv-image-frame-dark" style="height:100%">
-<img src="/assets/selected/chart-bias-context.png" alt="Makro-Bias HTF-Struktur" style="height:100%;object-fit:cover" />
+<img src="/assets/selected/chart-bias-context.png" alt="Makro-Bias HTF-Struktur" style="height:100%;object-fit:contain" />
 <div class="tv-image-caption">HTF-Kontext: Wo ist Akzeptanz, wo ist Ablehnung?</div>
 </div>
 </div>
@@ -625,7 +631,8 @@ Soll-Dauer: 3 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-up
+class: tv-zone-bias
 ---
 
 <div class="tv-two-column">
@@ -672,7 +679,8 @@ Soll-Dauer: 3 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-up
+class: tv-zone-bias
 ---
 
 <div class="tv-two-column">
@@ -719,7 +727,8 @@ Soll-Dauer: 3 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-up
+class: tv-zone-bias
 ---
 
 <div class="tv-two-column">
@@ -759,7 +768,8 @@ Soll-Dauer: 3 Min.
 
 ---
 layout: default
-transition: fade
+transition: slide-up
+class: tv-zone-bias
 ---
 
 <div class="tv-two-column">
@@ -788,7 +798,8 @@ Soll-Dauer: 4 Min.
 
 ---
 layout: practice
-transition: fade
+transition: slide-up
+class: tv-zone-bias
 ---
 
 <div class="tv-panel tv-panel-lg">
@@ -831,7 +842,8 @@ Soll-Dauer: 6 Min (2 Erklaerung + 3 Praxis + 1 Ueberleitung).
 
 ---
 layout: default
-transition: fade
+transition: slide-up
+class: tv-zone-bias
 ---
 
 <div class="tv-two-column">
@@ -892,26 +904,25 @@ Soll-Dauer: 4 Min.
 CTA/Loop: Sanfter erster Produkt-Loop ohne Hard Pitch.
 -->
 
+
 ---
 layout: section
-transition: fade
+transition: slide-left
+class: tv-zone-character
 ---
 
-<div class="tv-two-column" style="align-items:stretch">
-<div>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;padding:2rem">
 <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Kapitel 2</div>
-<h1 class="tv-title-xl" style="margin-top:0.5rem">Marktcharakter&shy;istiken</h1>
-<p class="tv-subtitle" style="margin-top:0.72rem">Nicht jede Reaktion meint das Gleiche. Erst die Charakteristik gibt ihr Bedeutung.</p>
-<div class="tv-tag-row" style="margin-top:1rem">
+<h1 class="tv-title-xl" style="margin-top:0.5rem;font-size:3.2rem">Marktcharakter&shy;istiken</h1>
+<p class="tv-subtitle" style="margin-top:0.72rem;max-width:38rem;font-size:1.3rem">Nicht jede Reaktion meint das Gleiche. Erst die Charakteristik gibt ihr Bedeutung.</p>
+<div class="tv-tag-row" style="margin-top:1.4rem;justify-content:center">
 <span class="tv-tag"><DeckIcon name="market" :size="14" tone="soft" />Location</span>
 <span class="tv-tag"><DeckIcon name="market" :size="14" tone="soft" />Sweep</span>
 <span class="tv-tag"><DeckIcon name="timing" :size="14" tone="soft" />Exhaustion</span>
 <span class="tv-tag"><DeckIcon name="timing" :size="14" tone="soft" />Opening Range</span>
 </div>
-</div>
-<div class="tv-dark-band tv-panel-lg" style="display:flex;flex-direction:column;gap:0.7rem">
-<div class="tv-overlay-badge">Von Bias zu Verhalten</div>
-<div class="tv-check-grid" style="margin-top:0.5rem">
+<div class="tv-overlay-badge" style="margin-top:1.6rem">Von Bias zu Verhalten</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.85rem;margin-top:1.2rem;max-width:52rem">
 <div class="tv-check-card">
 <h4>Location</h4>
 <p>Wo reagiert der Markt — warum ist das wichtiger als die Groesse?</p>
@@ -925,8 +936,7 @@ transition: fade
 <p>Wie die erste Tagesrange den ganzen Tag praegt.</p>
 </div>
 </div>
-<div class="tv-note-line">Jetzt: wie sich der Markt an wichtigen Orten tatsaechlich verhaelt.</div>
-</div>
+<div class="tv-note-line" style="margin-top:1.2rem">Jetzt: wie sich der Markt an wichtigen Orten tatsaechlich verhaelt.</div>
 </div>
 
 <!--
@@ -939,13 +949,14 @@ CTA/Loop: Einstieg in Location.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-character
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
+<div style="display:grid;grid-template-columns:0.7fr 1.3fr;height:100%;gap:0">
+<div class="tv-panel tv-panel-lg" style="display:flex;flex-direction:column;justify-content:center;padding:1.5rem">
   <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Location</div>
-  <h2 class="tv-title">Wo eine Reaktion passiert, ist oft wichtiger als wie gross sie ist</h2>
+  <h2 class="tv-title" style="font-size:1.35rem">Wo eine Reaktion passiert, ist oft wichtiger als wie gross sie ist</h2>
   <ul class="tv-bullet-list">
 <li>Reaktionen an relevanten Zonen sind echte Informationspunkte.</li>
 <li>Reaktionen mitten im Nichts sind meistens nur Geraeusch.</li>
@@ -955,9 +966,9 @@ transition: fade
 <strong>Relevante Location-Typen:</strong> VTH / VTL, POC, VWAP, Asia High / Low, Range-Extrema
   </div>
 </div>
-<div class="tv-image-frame tv-image-frame-dark">
-  <img src="/assets/selected/chart-location-sweep.png" alt="Location und Sweep Chart" />
-  <div class="tv-image-caption">Dieselbe Bewegung an zwei verschiedenen Orten ergibt zwei voellig verschiedene Bedeutungen.</div>
+<div style="position:relative;overflow:hidden">
+  <img src="/assets/selected/chart-location-sweep.png" alt="Location und Sweep Chart" style="height:100%;width:100%;object-fit:contain" />
+  <div class="tv-image-caption" style="position:absolute;bottom:0.8rem;left:0.8rem;right:0.8rem;background:rgba(0,0,0,0.75);padding:0.5rem 0.8rem;border-radius:0.5rem">Dieselbe Bewegung an zwei verschiedenen Orten ergibt zwei voellig verschiedene Bedeutungen.</div>
 </div>
 </div>
 
@@ -971,33 +982,34 @@ CTA/Loop: Sweep als naechstes Muster.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-character
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Sweep / Abgriff</div>
-<h2 class="tv-title">Liquiditaetsabgriff ist keine Richtung — sondern eine Frage der Folge-Reaktion</h2>
+<div style="display:flex;flex-direction:column;height:100%;padding:1.5rem 2rem;gap:1rem">
+<div style="display:flex;align-items:baseline;gap:1rem">
+  <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Sweep / Abgriff</div>
+</div>
+<h2 class="tv-title" style="font-size:1.6rem;margin:0">Liquiditaetsabgriff ist keine Richtung — sondern eine Frage der Folge-Reaktion</h2>
 
-<div style="margin-top: 1.1rem; display: grid; gap: 0.85rem">
-  <div class="tv-check-card">
+<div style="display:grid;grid-template-columns:0.8fr 0.8fr 1.4fr;gap:0.85rem;flex:1">
+  <div class="tv-check-card" style="display:flex;flex-direction:column;justify-content:center">
 <h4>Was wir sehen wollen</h4>
 <p>Level sweepen, Akzeptanz ablehnen, schnelle Rueckeroberung oder klare Gegen-Reaktion innerhalb weniger Candles.</p>
   </div>
-  <div class="tv-check-card">
+  <div class="tv-check-card" style="display:flex;flex-direction:column;justify-content:center">
 <h4>Was uns warnen sollte</h4>
 <p>Sweep feiern, obwohl direkt danach starke Fortsetzung und Akzeptanz in Sweep-Richtung einsetzt.</p>
   </div>
+  <div style="position:relative;overflow:hidden;border-radius:0.85rem">
+<img src="/assets/selected/chart-location-sweep.png" alt="Sweep Beispiel" style="height:100%;width:100%;object-fit:contain" />
+<p class="tv-image-caption" style="position:absolute;bottom:0.5rem;left:0.5rem;right:0.5rem;background:rgba(0,0,0,0.75);padding:0.4rem 0.6rem;border-radius:0.4rem;font-size:0.75rem">Sweep unter dem Low mit Folge-Reaktion</p>
+  </div>
 </div>
 
-<blockquote class="tv-quote">
+<blockquote class="tv-quote" style="margin:0;font-size:1.2rem">
   Der Sweep ist nur der Anfang der Geschichte. Nicht die Pointe.
 </blockquote>
-</div>
-<div class="tv-image-frame tv-image-frame-dark">
-<img src="/assets/selected/chart-location-sweep.png" alt="Sweep Beispiel" />
-<p class="tv-image-caption">Sweep unter dem Low mit Folge-Reaktion</p>
-</div>
 </div>
 
 <!--
@@ -1010,16 +1022,25 @@ CTA/Loop: Exhaustion vs. Continuation.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-character
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
-  <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Exhaustion vs. Fortsetzung</div>
-  <h2 class="tv-title">Die Qualitaet der Folge-Bewegung entscheidet alles</h2>
+<div style="display:grid;grid-template-columns:1.4fr 0.6fr;height:100%;gap:0">
+<div style="position:relative;overflow:hidden">
+  <img src="/assets/selected/chart-continuation.png" alt="Continuation Chart" style="height:100%;width:100%;object-fit:contain" />
+  <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,0.6),rgba(0,0,0,0.15));display:flex;flex-direction:column;justify-content:center;padding:2rem 2.5rem">
+    <div class="tv-kicker" style="color:rgba(255,255,255,0.85)"><DeckIcon name="market" :size="14" tone="soft" />Exhaustion vs. Fortsetzung</div>
+    <h2 class="tv-title" style="color:#fff;font-size:1.7rem;margin-top:0.5rem">Die Qualitaet der Folge-Bewegung entscheidet alles</h2>
+    <div class="tv-note-line" style="color:rgba(255,255,255,0.8);margin-top:1rem">
+      Entscheide nicht beim Impuls. Entscheide bei der Folge.
+    </div>
+  </div>
+  <div class="tv-image-caption" style="position:absolute;bottom:0.6rem;left:0.8rem;background:rgba(0,0,0,0.7);padding:0.4rem 0.7rem;border-radius:0.4rem">Fortsetzung erkennst du nicht am ersten Push, sondern an der Folge-Akzeptanz.</div>
+</div>
 
-  <div style="margin-top: 1.1rem; display: grid; gap: 0.85rem">
-<div class="tv-dark-band" style="padding: 1rem 1.1rem; border-radius: 0.85rem">
+<div style="display:flex;flex-direction:column;gap:0;height:100%">
+<div class="tv-dark-band" style="padding:1.2rem 1.1rem;flex:1;display:flex;flex-direction:column;justify-content:center">
 <h4 style="color: var(--tv-jasper); margin-bottom: 0.45rem; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase">Exhaustion</h4>
 <ul class="tv-bullet-list" style="margin-top: 0">
         <li>Starker Impuls ohne nachfolgende Akzeptanz</li>
@@ -1028,7 +1049,7 @@ transition: fade
 </ul>
 </div>
 
-<div class="tv-dark-band" style="padding: 1rem 1.1rem; border-radius: 0.85rem">
+<div class="tv-dark-band" style="padding:1.2rem 1.1rem;flex:1;display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,0.06)">
 <h4 style="color: var(--tv-mustard); margin-bottom: 0.45rem; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase">Fortsetzung</h4>
 <ul class="tv-bullet-list" style="margin-top: 0">
         <li>Impuls + konstruktive Konsolidierung</li>
@@ -1036,16 +1057,6 @@ transition: fade
         <li>Markt akzeptiert neue Preisbereiche</li>
 </ul>
 </div>
-  </div>
-
-  <div class="tv-note-line">
-    Entscheide nicht beim Impuls. Entscheide bei der Folge.
-  </div>
-</div>
-
-<div class="tv-image-frame tv-image-frame-dark">
-  <img src="/assets/selected/chart-continuation.png" alt="Continuation Chart" />
-  <div class="tv-image-caption">Fortsetzung erkennst du nicht am ersten Push, sondern an der Folge-Akzeptanz.</div>
 </div>
 </div>
 
@@ -1059,14 +1070,15 @@ CTA/Loop: Opening Range.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-character
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
+<div style="display:grid;grid-template-columns:1.5fr 0.5fr;height:100%;gap:0">
+<div class="tv-panel tv-panel-lg" style="display:flex;flex-direction:column;justify-content:center;padding:2rem 2.5rem">
   <div class="tv-kicker"><DeckIcon name="timing" :size="14" tone="soft" />Opening Range</div>
-  <h2 class="tv-title">Die erste Tagesrange ist ein Referenzrahmen, kein Entry-Signal</h2>
-  <ul class="tv-bullet-list">
+  <h2 class="tv-title" style="font-size:1.7rem">Die erste Tagesrange ist ein Referenzrahmen, kein Entry-Signal</h2>
+  <ul class="tv-bullet-list" style="font-size:1.05rem">
 <li>Zeigt, wo fruehe Marktteilnehmer Akzeptanz gefunden haben.</li>
 <li>Breakouts mit Positioning und Teilnahme sind wertvoll — ohne Kontext nicht.</li>
 <li>Retests sind oft informativer als der erste Impuls.</li>
@@ -1074,9 +1086,9 @@ transition: fade
   </ul>
 </div>
 
-<div class="tv-dark-band tv-panel-lg" style="align-self: stretch; display: flex; flex-direction: column; justify-content: center">
+<div class="tv-dark-band" style="display:flex;flex-direction:column;justify-content:center;padding:1.5rem;height:100%">
   <div class="tv-kicker"><DeckIcon name="timing" :size="14" tone="soft" />Arbeitsfrage</div>
-  <h3 style="font-size: 1.45rem; line-height: 1.15; margin-top: 0.5rem">
+  <h3 style="font-size:1.3rem;line-height:1.2;margin-top:0.5rem">
     Wird die fruehe Tagesrange bestaetigt, verworfen oder nur kurz liquidiert?
   </h3>
   <div class="tv-note-line" style="margin-top: 1rem; padding-top: 0.9rem">
@@ -1095,28 +1107,38 @@ CTA/Loop: Premarket-Kontext.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-character
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
+<div style="display:flex;flex-direction:column;height:100%;padding:1.5rem 2rem;gap:1.2rem">
+<div>
   <div class="tv-kicker"><DeckIcon name="bias" :size="14" tone="soft" />Pre-Market</div>
-  <h2 class="tv-title">Ueberdehnung vor dem Open veraendert den Charakter des Tages</h2>
-  <ul class="tv-bullet-list">
-<li>Starke Vorbewegung kann Tages-Energie vorwegnehmen.</li>
-<li>Je weiter gelaufen, desto wichtiger: Fortsetzung vs. Mean Reversion.</li>
-<li>Overstretch ohne Folge-Teilnahme ist ein Warnsignal.</li>
-  </ul>
-  <div class="tv-note-line">Premarket als Kontext fuer den Open lesen, nicht als Chart.</div>
+  <h2 class="tv-title" style="font-size:1.65rem;margin-top:0.3rem">Ueberdehnung vor dem Open veraendert den Charakter des Tages</h2>
 </div>
-
-<div class="tv-dark-band tv-panel-lg" style="align-self: stretch; display: flex; flex-direction: column; justify-content: center">
-  <div class="tv-kicker"><DeckIcon name="timing" :size="14" tone="soft" />Timing-Regel</div>
-  <h3 style="font-size: 1.45rem; line-height: 1.15; margin-top: 0.5rem">
-    Je spaeter du kommst,<br />desto sauberer muss<br />dein Read sein.
-  </h3>
-  <div class="tv-note-line">
-    Fruehe Trader arbeiten mit Unsicherheit. Spaete Trader muessen Qualitaet voraussetzen.
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.85rem;flex:1">
+  <div class="tv-check-card" style="display:flex;flex-direction:column;justify-content:center">
+<p style="font-size:1.05rem">Starke Vorbewegung kann Tages-Energie vorwegnehmen.</p>
+  </div>
+  <div class="tv-check-card" style="display:flex;flex-direction:column;justify-content:center">
+<p style="font-size:1.05rem">Je weiter gelaufen, desto wichtiger: Fortsetzung vs. Mean Reversion.</p>
+  </div>
+  <div class="tv-check-card" style="display:flex;flex-direction:column;justify-content:center">
+<p style="font-size:1.05rem">Overstretch ohne Folge-Teilnahme ist ein Warnsignal.</p>
+  </div>
+</div>
+<div class="tv-dark-band" style="padding:1.2rem 1.5rem;border-radius:0.85rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center">
+  <div>
+    <div class="tv-kicker"><DeckIcon name="timing" :size="14" tone="soft" />Timing-Regel</div>
+    <h3 style="font-size:1.45rem;line-height:1.15;margin-top:0.5rem">
+      Je spaeter du kommst,<br />desto sauberer muss<br />dein Read sein.
+    </h3>
+  </div>
+  <div>
+    <div class="tv-note-line" style="margin:0">Premarket als Kontext fuer den Open lesen, nicht als Chart.</div>
+    <div class="tv-note-line" style="margin-top:0.6rem">
+      Fruehe Trader arbeiten mit Unsicherheit. Spaete Trader muessen Qualitaet voraussetzen.
+    </div>
   </div>
 </div>
 </div>
@@ -1131,15 +1153,20 @@ CTA/Loop: OWA/Fakeouts.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-character
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
+<div style="display:grid;grid-template-columns:1fr 1fr;height:100%;gap:0">
+<div style="position:relative;overflow:hidden">
+<img src="/assets/selected/chart-continuation.png" alt="OWA und Fakeout Beispiel" style="height:100%;width:100%;object-fit:contain" />
+<p class="tv-image-caption" style="position:absolute;bottom:0.6rem;left:0.5rem;right:0.5rem;background:rgba(0,0,0,0.75);padding:0.4rem 0.7rem;border-radius:0.4rem;font-size:0.75rem">Fakeout: kurzer Stich ohne Folge-Akzeptanz — Markt kehrt in die Range zurueck.</p>
+</div>
+<div class="tv-panel tv-panel-lg" style="padding:1.5rem 2rem;display:flex;flex-direction:column;justify-content:center">
 <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />OWA / Fakeouts</div>
-<h2 class="tv-title">Nicht jeder Breakout ist eine Initiative. Manche sind nur ein Test mit Rueckzug.</h2>
+<h2 class="tv-title" style="font-size:1.5rem">Nicht jeder Breakout ist eine Initiative. Manche sind nur ein Test mit Rueckzug.</h2>
 
-<div class="tv-check-grid" style="margin-top: 1.1rem">
+<div class="tv-check-grid" style="margin-top:1.1rem;display:grid;grid-template-columns:1fr 1fr;gap:0.7rem">
   <div class="tv-check-card">
 <h4>Echter Ausbruch</h4>
 <p>Akzeptanz, konstruktiver Retest, erneute Teilnahme. Der Markt laesst dich einsteigen.</p>
@@ -1158,13 +1185,9 @@ transition: fade
   </div>
 </div>
 
-<blockquote class="tv-quote">
+<blockquote class="tv-quote" style="margin-top:0.8rem">
   Der Chart muss dir hinterher erklaeren koennen, warum du draussen geblieben bist — oder drin.
 </blockquote>
-</div>
-<div class="tv-image-frame tv-image-frame-dark">
-<img src="/assets/selected/chart-continuation.png" alt="OWA und Fakeout Beispiel" />
-<p class="tv-image-caption">Fakeout: kurzer Stich ohne Folge-Akzeptanz — Markt kehrt in die Range zurueck.</p>
 </div>
 </div>
 
@@ -1178,31 +1201,29 @@ CTA/Loop: Kombination der Merkmale.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-character
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:2rem 3rem;text-align:center">
   <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Kombination</div>
-  <h2 class="tv-title">So liest du Marktcharakteristik im Verbund</h2>
-  <ul class="tv-bullet-list">
-<li><strong>Bias</strong> sagt, auf welcher Seite du arbeiten willst.</li>
-<li><strong>Location</strong> sagt, ob der Ort Informationswert hat.</li>
-<li><strong>Charakteristik</strong> sagt, welche Geschichte dort laeuft.</li>
-<li>Alle drei zusammen ergeben eine Entscheidung.</li>
-  </ul>
-  <div class="tv-note-line">Fehlt ein Layer, handelst du mit Luecke.</div>
-</div>
-
-<div class="tv-dark-band tv-panel-lg" style="align-self: stretch; display: flex; flex-direction: column; justify-content: center">
-  <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Merksatz</div>
-  <h3 style="font-size: 1.55rem; line-height: 1.12; margin-top: 0.5rem">
-    Ein guter Trader liest nicht nur Bewegung.<br />Er liest Verhalten.
-  </h3>
-  <div class="tv-note-line" style="margin-top: 1rem; padding-top: 0.9rem">
-    Bias ist das Warum. Location ist das Wo. Charakteristik ist das Wie.
+  <h2 class="tv-title" style="font-size:1.8rem;margin-top:0.5rem">So liest du Marktcharakteristik im Verbund</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem;width:100%;text-align:left">
+<div class="tv-check-card" style="padding:1.2rem"><h4 style="font-size:1.1rem"><strong>Bias</strong></h4><p>sagt, auf welcher Seite du arbeiten willst.</p></div>
+<div class="tv-check-card" style="padding:1.2rem"><h4 style="font-size:1.1rem"><strong>Location</strong></h4><p>sagt, ob der Ort Informationswert hat.</p></div>
+<div class="tv-check-card" style="padding:1.2rem"><h4 style="font-size:1.1rem"><strong>Charakteristik</strong></h4><p>sagt, welche Geschichte dort laeuft.</p></div>
+<div class="tv-check-card" style="padding:1.2rem;background:var(--tv-dark-band,rgba(255,255,255,0.04))"><h4 style="font-size:1.1rem">Alle drei zusammen</h4><p>ergeben eine Entscheidung.</p></div>
   </div>
-</div>
+  <div class="tv-note-line" style="margin-top:1.4rem">Fehlt ein Layer, handelst du mit Luecke.</div>
+  <div class="tv-dark-band" style="margin-top:1.4rem;padding:1.3rem 2rem;border-radius:0.85rem;max-width:40rem">
+    <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Merksatz</div>
+    <h3 style="font-size:1.55rem;line-height:1.12;margin-top:0.5rem">
+      Ein guter Trader liest nicht nur Bewegung.<br />Er liest Verhalten.
+    </h3>
+    <div class="tv-note-line" style="margin-top:1rem;padding-top:0.9rem">
+      Bias ist das Warum. Location ist das Wo. Charakteristik ist das Wie.
+    </div>
+  </div>
 </div>
 
 <!--
@@ -1215,15 +1236,17 @@ CTA/Loop: CharacterDecisionBoard als Operationalisierung.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-character
 ---
 
-<div class="tv-two-column">
+<div style="display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;height:100%;gap:0">
+<div style="padding:1.2rem 2rem 0.8rem">
 <CharacterDecisionBoard />
-
-<div class="tv-image-frame tv-image-frame-dark">
-  <img src="/assets/selected/chart-location-sweep.png" alt="Location und Sweep" />
-  <div class="tv-image-caption">Ein Sweep ist nur der Startpunkt. Erst die Folgebewegung entscheidet: antizipieren, bestaetigen lassen oder gar nichts tun.</div>
+</div>
+<div style="position:relative;overflow:hidden">
+  <img src="/assets/selected/chart-location-sweep.png" alt="Location und Sweep" style="height:100%;width:100%;object-fit:contain" />
+  <div class="tv-image-caption" style="position:absolute;bottom:0.8rem;left:1rem;right:1rem;background:rgba(0,0,0,0.78);padding:0.6rem 1rem;border-radius:0.5rem;font-size:0.85rem">Ein Sweep ist nur der Startpunkt. Erst die Folgebewegung entscheidet: antizipieren, bestaetigen lassen oder gar nichts tun.</div>
 </div>
 </div>
 
@@ -1237,18 +1260,19 @@ CTA/Loop: Praxisblock 2 — direkt anwenden.
 
 ---
 layout: practice
-transition: fade
+transition: slide-left
+class: tv-zone-character
 ---
 
-<div class="tv-two-column">
-<div class="tv-image-frame tv-image-frame-dark" style="position: relative">
-  <img src="/assets/selected/chart-continuation.png" alt="Praxis Chart Block 2" />
-  <div class="tv-image-caption">Analysiere diesen Chart mit den Werkzeugen aus Block D.</div>
+<div style="display:grid;grid-template-columns:1.4fr 0.6fr;height:100%;gap:0">
+<div style="position:relative;overflow:hidden">
+  <img src="/assets/selected/chart-continuation.png" alt="Praxis Chart Block 2" style="height:100%;width:100%;object-fit:contain" />
+  <div class="tv-image-caption" style="position:absolute;bottom:0.8rem;left:0.8rem;right:0.8rem;background:rgba(0,0,0,0.75);padding:0.5rem 0.8rem;border-radius:0.5rem">Analysiere diesen Chart mit den Werkzeugen aus Block D.</div>
 </div>
 
-<div class="tv-panel tv-panel-lg">
+<div class="tv-panel tv-panel-lg" style="display:flex;flex-direction:column;justify-content:center;padding:1.5rem">
   <div class="tv-kicker"><DeckIcon name="review" :size="14" tone="soft" />Praxisblock 2</div>
-  <h2 class="tv-title">Lies diesen Chart — 90 Sekunden</h2>
+  <h2 class="tv-title" style="font-size:1.3rem">Lies diesen Chart — 90 Sekunden</h2>
 
   <div>
 <PracticePrompt
@@ -1278,15 +1302,16 @@ CTA/Loop: Debrief direkt danach.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-character
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
+<div style="display:grid;grid-template-columns:1.6fr 0.4fr;height:100%;gap:0">
+<div class="tv-panel tv-panel-lg" style="padding:1.5rem 2rem;display:flex;flex-direction:column;justify-content:center">
   <div class="tv-kicker"><DeckIcon name="review" :size="14" tone="soft" />Debrief</div>
-  <h2 class="tv-title">Woran gute Antworten zu erkennen sind</h2>
+  <h2 class="tv-title" style="font-size:1.6rem">Woran gute Antworten zu erkennen sind</h2>
 
-  <div class="tv-check-grid" style="margin-top: 1rem">
+  <div class="tv-check-grid" style="margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
 <article class="tv-check-card">
 <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem">
         <DeckIcon name="location" :size="16" />
@@ -1321,9 +1346,9 @@ transition: fade
   </div>
 </div>
 
-<div class="tv-dark-band tv-panel-lg tv-loop-panel" style="display: flex; flex-direction: column; justify-content: center">
+<div class="tv-dark-band tv-panel-lg tv-loop-panel" style="display:flex;flex-direction:column;justify-content:center;padding:1.2rem;height:100%">
   <div class="tv-kicker"><DeckIcon name="roadmap" :size="14" tone="soft" />Loop 2</div>
-  <h3 style="font-size: 1.5rem; line-height: 1.15; margin-top: 0.5rem">
+  <h3 style="font-size:1.25rem;line-height:1.15;margin-top:0.5rem">
     Wenn du Qualitaet erkennst, fehlt nur noch die Bestaetigungsebene.
   </h3>
 
@@ -1349,24 +1374,22 @@ CTA/Loop: Sanfter Loop 2 auf Orderflow Mastery.
 
 ---
 layout: section
-transition: fade
+transition: slide-up
+class: tv-zone-pa
 ---
 
-<div class="tv-two-column" style="align-items:stretch">
-<div>
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;padding:2rem">
 <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Kapitel 3</div>
-<h1 class="tv-title-xl" style="margin-top:0.5rem">Price Action</h1>
-<p class="tv-subtitle" style="margin-top:0.72rem">Jetzt wird aus Beobachtung eine Erwartung.</p>
-<div class="tv-tag-row" style="margin-top:1rem">
+<h1 class="tv-title-xl" style="margin-top:0.5rem;font-size:3.4rem">Price Action</h1>
+<p class="tv-subtitle" style="margin-top:0.72rem;font-size:1.3rem;max-width:30rem">Jetzt wird aus Beobachtung eine Erwartung.</p>
+<div class="tv-tag-row" style="margin-top:1.4rem;justify-content:center">
 <span class="tv-tag"><DeckIcon name="bias" :size="14" tone="soft" />Kontext</span>
 <span class="tv-tag"><DeckIcon name="timing" :size="14" tone="soft" />Raum</span>
 <span class="tv-tag"><DeckIcon name="market" :size="14" tone="soft" />Strukturbruch</span>
 <span class="tv-tag"><DeckIcon name="execution" :size="14" tone="soft" />Mikrostruktur</span>
 </div>
-</div>
-<div class="tv-dark-band tv-panel-lg" style="display:flex;flex-direction:column;gap:0.7rem">
-<div class="tv-overlay-badge">Von Verhalten zu Struktur</div>
-<div class="tv-check-grid" style="margin-top:0.5rem">
+<div class="tv-overlay-badge" style="margin-top:1.6rem">Von Verhalten zu Struktur</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.85rem;margin-top:1.2rem;max-width:52rem">
 <div class="tv-check-card">
 <h4>4er-Framework</h4>
 <p>Charakteristik, Kontext, Erwartung und Dynamik in einem Blick.</p>
@@ -1380,8 +1403,7 @@ transition: fade
 <p>Vom Big Picture zum Entry in einer klaren Reihenfolge.</p>
 </div>
 </div>
-<div class="tv-note-line">Price Action zeigt, ob der Markt seine Geschichte sauber fortsetzt oder schwach wird.</div>
-</div>
+<div class="tv-note-line" style="margin-top:1.2rem">Price Action zeigt, ob der Markt seine Geschichte sauber fortsetzt oder schwach wird.</div>
 </div>
 
 <!--
@@ -1394,31 +1416,34 @@ CTA/Loop: 4-Linsen-Framework.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-pa
 ---
 
-<div class="tv-panel tv-panel-lg" style="display:flex;flex-direction:column;justify-content:center">
+<div style="display:flex;flex-direction:column;height:100%;padding:1.5rem 2rem;gap:1rem">
+<div>
 <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />4er-Framework</div>
-<h2 class="tv-title">Price Action lesen wir durch vier Linsen</h2>
-<div class="tv-stage-grid" style="margin-top:1rem">
-<div class="tv-stage-card">
+<h2 class="tv-title" style="font-size:1.65rem;margin-top:0.3rem">Price Action lesen wir durch vier Linsen</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.85rem;flex:1">
+<div class="tv-stage-card" style="display:flex;flex-direction:column;justify-content:center;padding:1.3rem">
 <div class="tv-overlay-badge">1</div>
-<h4>Charakteristik</h4>
+<h4 style="font-size:1.1rem">Charakteristik</h4>
 <p>Grundmodus: Balance, Trend, Exhaustion, Ausbruch oder Ruecklauf?</p>
 </div>
-<div class="tv-stage-card">
+<div class="tv-stage-card" style="display:flex;flex-direction:column;justify-content:center;padding:1.3rem">
 <div class="tv-overlay-badge">2</div>
-<h4>Kontext</h4>
+<h4 style="font-size:1.1rem">Kontext</h4>
 <p>Passt die Bewegung zum Ort und zur uebergeordneten Idee?</p>
 </div>
-<div class="tv-stage-card">
+<div class="tv-stage-card" style="display:flex;flex-direction:column;justify-content:center;padding:1.3rem">
 <div class="tv-overlay-badge">3</div>
-<h4>Erwartung</h4>
+<h4 style="font-size:1.1rem">Erwartung</h4>
 <p>Was sollte als naechstes passieren, wenn die Idee stimmt?</p>
 </div>
-<div class="tv-stage-card">
+<div class="tv-stage-card" style="display:flex;flex-direction:column;justify-content:center;padding:1.3rem">
 <div class="tv-overlay-badge">4</div>
-<h4>Dynamik</h4>
+<h4 style="font-size:1.1rem">Dynamik</h4>
 <p>Wie sauber, impulsiv, konstruktiv oder muede ist die Bewegung?</p>
 </div>
 </div>
@@ -1434,13 +1459,14 @@ CTA/Loop: 60-Prozent-Regel.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-pa
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
+<div style="display:grid;grid-template-columns:0.5fr 1.5fr;height:100%;gap:0">
+<div class="tv-panel tv-panel-lg" style="display:flex;flex-direction:column;justify-content:center;padding:1.5rem">
   <div class="tv-kicker"><DeckIcon name="timing" :size="14" tone="soft" />60%-Regel</div>
-  <h2 class="tv-title">Wenn der Markt schon zu viel vom Weg gemacht hat, sinkt dein Vorteil</h2>
+  <h2 class="tv-title" style="font-size:1.3rem">Wenn der Markt schon zu viel vom Weg gemacht hat, sinkt dein Vorteil</h2>
   <ul class="tv-bullet-list">
 <li>Gute Ideen werden oft schlecht gehandelt, weil der Einstieg zu spaet kommt.</li>
 <li>Je weiter die Bewegung gelaufen, desto wichtiger der verbleibende Raum.</li>
@@ -1451,12 +1477,9 @@ transition: fade
 <p>Bin ich noch frueh genug, um einen konstruktiven Trade zu bekommen, oder jage ich nur noch hinterher?</p>
   </div>
 </div>
-<div class="tv-dark-band tv-panel-lg">
-  <div class="tv-kicker"><DeckIcon name="timing" :size="14" tone="soft" />Chart-Beispiel</div>
-  <div class="tv-image-frame tv-image-frame-dark" style="margin-top:0.9rem">
-<img src="/assets/selected/chart-continuation.png" alt="60%-Regel Chart" style="width:100%;object-fit:cover" />
-<div class="tv-image-caption">Korrekturen ueber 60% signalisieren Unstimmigkeit</div>
-  </div>
+<div style="position:relative;overflow:hidden">
+  <img src="/assets/selected/chart-continuation.png" alt="60%-Regel Chart" style="height:100%;width:100%;object-fit:contain" />
+  <div class="tv-image-caption" style="position:absolute;bottom:0.8rem;left:0.8rem;right:0.8rem;background:rgba(0,0,0,0.75);padding:0.5rem 0.8rem;border-radius:0.5rem">Korrekturen ueber 60% signalisieren Unstimmigkeit</div>
 </div>
 </div>
 
@@ -1470,24 +1493,27 @@ CTA/Loop: Strukturbruch nuancieren.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-pa
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
+<div style="display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;height:100%;gap:0">
+<div class="tv-panel tv-panel-lg" style="padding:1.5rem 2.5rem">
   <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Strukturbruch</div>
-  <h2 class="tv-title">Ein Break in der Struktur ist Information. Noch kein Trade.</h2>
-  <ul class="tv-bullet-list">
+  <h2 class="tv-title" style="font-size:1.6rem">Ein Break in der Struktur ist Information. Noch kein Trade.</h2>
+  <ul class="tv-bullet-list" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:0.8rem">
 <li>Struktur kann brechen und trotzdem sofort wieder zurueckerobert werden.</li>
 <li>Wirklich wertvoll wird der Bruch erst mit Folge-Verhalten und Kontext.</li>
 <li>Der Fehler ist nicht, Struktur zu beachten. Der Fehler ist, sie isoliert zu handeln.</li>
   </ul>
 </div>
 
-<div class="tv-dark-band tv-panel-lg">
+<div style="position:relative;overflow:hidden">
+<img src="/assets/selected/chart-continuation.png" alt="Strukturbruch am Chart" style="height:100%;width:100%;object-fit:contain" />
+<div style="position:absolute;bottom:1rem;right:1rem;background:rgba(0,0,0,0.82);padding:1rem 1.4rem;border-radius:0.75rem;max-width:22rem">
 <div class="tv-kicker"><DeckIcon name="risk" :size="14" tone="soft" />Merksatz</div>
-<h3 style="font-size: 1.45rem">Ein Chart schuldet dir nach einem Break noch keine Fortsetzung.</h3>
-<div class="tv-image-frame tv-image-frame-dark" style="margin-top:0.9rem"><img src="/assets/selected/chart-continuation.png" alt="Strukturbruch am Chart" /></div>
+<h3 style="font-size:1.3rem;margin-top:0.3rem">Ein Chart schuldet dir nach einem Break noch keine Fortsetzung.</h3>
+</div>
 </div>
 </div>
 
@@ -1501,39 +1527,40 @@ CTA/Loop: starke vs schwache PA.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-pa
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
+<div style="display:grid;grid-template-columns:1.4fr 0.6fr;height:100%;gap:0">
+<div class="tv-panel tv-panel-lg" style="padding:1.5rem 2rem;display:flex;flex-direction:column;justify-content:center">
 <div class="tv-kicker"><DeckIcon name="review" :size="14" tone="soft" />Staerke lesen</div>
-<h2 class="tv-title">Starke und schwache Price Action unterscheiden</h2>
-<ul class="tv-bullet-list" style="margin-top:1rem">
+<h2 class="tv-title" style="font-size:1.5rem">Starke und schwache Price Action unterscheiden</h2>
+<ul class="tv-bullet-list" style="margin-top:1rem;font-size:1.05rem">
 <li>Starke PA: Impulse klar, Pullbacks geordnet, Folge-Teilnahme sichtbar.</li>
 <li>Schwache PA: Muehsam, tiefe Ruecklaeufe, schlechte Anschlusskaeufe.</li>
 <li>Schwaeche im richtigen Kontext kann Chance sein — im falschen ist sie Warnung.</li>
 </ul>
-<p class="tv-note-line">Beschreibe PA in Qualitaetsworten, nicht nur Richtungsworten.</p>
+<p class="tv-note-line" style="font-size:1rem">Beschreibe PA in Qualitaetsworten, nicht nur Richtungsworten.</p>
 </div>
-<div class="tv-dark-band tv-panel-lg">
+<div style="display:flex;flex-direction:column;gap:0;height:100%">
+<div class="tv-dark-band" style="flex:1;padding:0.8rem 1rem;display:flex;flex-direction:column;justify-content:center">
 <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Qualitaets-Check</div>
-<div class="tv-check-grid" style="margin-top:0.9rem">
-<div class="tv-check-card">
+</div>
+<div class="tv-check-card" style="flex:1;display:flex;flex-direction:column;justify-content:center;border-radius:0">
 <h4>Starkes High</h4>
 <p>Klare Teilnahme, konstruktiver Pullback, Kaeufer kommen zurueck.</p>
 </div>
-<div class="tv-check-card">
+<div class="tv-check-card" style="flex:1;display:flex;flex-direction:column;justify-content:center;border-radius:0;border-top:1px solid rgba(255,255,255,0.06)">
 <h4>Schwaches High</h4>
 <p>Viele Anlaeufe, ueberproportionale Gegenreaktion, muehsame Fortsetzung.</p>
 </div>
-<div class="tv-check-card">
+<div class="tv-check-card" style="flex:1;display:flex;flex-direction:column;justify-content:center;border-radius:0;border-top:1px solid rgba(255,255,255,0.06)">
 <h4>Starkes Low</h4>
 <p>Klares Ablehnen, schnelle Rueckeroberung, Kaeufer in Kontrolle.</p>
 </div>
-<div class="tv-check-card">
+<div class="tv-check-card" style="flex:1;display:flex;flex-direction:column;justify-content:center;border-radius:0;border-top:1px solid rgba(255,255,255,0.06)">
 <h4>Schwaches Low</h4>
 <p>Zaghaftes Halten, wenig Gegendruck, droht erneut getestet zu werden.</p>
-</div>
 </div>
 </div>
 </div>
@@ -1548,34 +1575,35 @@ CTA/Loop: Hochs und Tiefs.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-pa
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
+<div style="display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;height:100%;gap:0">
+<div class="tv-panel tv-panel-lg" style="padding:1.3rem 2.5rem">
   <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Hochs und Tiefs</div>
-  <h2 class="tv-title">Nicht jedes neue High ist wirklich stark. Nicht jedes neue Low ist wirklich schwach.</h2>
-  <ul class="tv-bullet-list">
+  <h2 class="tv-title" style="font-size:1.55rem">Nicht jedes neue High ist wirklich stark. Nicht jedes neue Low ist wirklich schwach.</h2>
+  <ul class="tv-bullet-list" style="display:flex;gap:2rem;margin-top:0.6rem">
 <li>Starke Hochs entstehen mit klarer Teilnahme und respektieren Ruecklaeufe konstruktiv.</li>
 <li>Schwache Hochs "kleben" am Level und brauchen zu viele Anlaeufe.</li>
 <li>Dasselbe gilt spiegelbildlich fuer Tiefs.</li>
   </ul>
   <p class="tv-note-line">Du liest nicht nur, ob ein Level angegriffen wird, sondern wie dieser Angriff gebaut ist.</p>
 </div>
-<div class="tv-check-grid" style="align-self:start">
-  <div class="tv-check-card">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0;flex:1">
+  <div class="tv-check-card" style="border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:1.2rem">
 <h4>Starkes High</h4>
 <p>Klare Teilnahme, konstruktiver Pullback, erneute Kaufbereitschaft sichtbar.</p>
   </div>
-  <div class="tv-check-card">
+  <div class="tv-check-card" style="border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:1.2rem;border-left:1px solid rgba(255,255,255,0.06)">
 <h4>Schwaches High</h4>
 <p>Muehsame Fortsetzung, zu viele Anlaeufe, ueberproportionale Gegenreaktion.</p>
   </div>
-  <div class="tv-check-card">
+  <div class="tv-check-card" style="border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:1.2rem;border-left:1px solid rgba(255,255,255,0.06)">
 <h4>Starkes Low</h4>
 <p>Klares Ablehnen, schnelle Rueckeroberung, Kaeufer nehmen Kontrolle auf.</p>
   </div>
-  <div class="tv-check-card">
+  <div class="tv-check-card" style="border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:1.2rem;border-left:1px solid rgba(255,255,255,0.06)">
 <h4>Schwaches Low</h4>
 <p>Zaghaftes Halten, wenig Gegendruck, droht erneut getestet zu werden.</p>
   </div>
@@ -1592,22 +1620,28 @@ CTA/Loop: Mikrostruktur.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-pa
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
-  <div class="tv-kicker"><DeckIcon name="execution" :size="14" tone="soft" />Mikrostruktur</div>
-  <h2 class="tv-title">Die kleinen Strukturen zeigen oft frueher als der grosse Chart, ob eine Idee traegt</h2>
-  <ul class="tv-bullet-list">
+<div style="display:grid;grid-template-columns:1.5fr 0.5fr;height:100%;gap:0">
+<div style="position:relative;overflow:hidden">
+  <img src="/assets/selected/chart-orderflow-bubbles.png" alt="Mikrostruktur Chart" style="height:100%;width:100%;object-fit:contain" />
+  <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,0.65),rgba(0,0,0,0.1));display:flex;flex-direction:column;justify-content:center;padding:2rem 2.5rem">
+    <div class="tv-kicker" style="color:rgba(255,255,255,0.85)"><DeckIcon name="execution" :size="14" tone="soft" />Mikrostruktur</div>
+    <h2 class="tv-title" style="color:#fff;font-size:1.7rem;margin-top:0.5rem;max-width:28rem">Die kleinen Strukturen zeigen oft frueher als der grosse Chart, ob eine Idee traegt</h2>
+  </div>
+</div>
+<div class="tv-dark-band" style="display:flex;flex-direction:column;height:100%;padding:1.5rem">
+  <ul class="tv-bullet-list" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:0.8rem">
 <li>Reclaim, Retest, Failed Push, enge Konsolidierung oder ploetzlicher Kontrollverlust.</li>
 <li>Mikrostruktur ist besonders wertvoll, wenn Makro- und Intraday-Bias schon sauber stehen.</li>
 <li>Sie hilft dir, nicht jeden Entry ueber Orderflow loesen zu wollen.</li>
   </ul>
-</div>
-<div class="tv-dark-band tv-panel-lg">
-  <div class="tv-kicker"><DeckIcon name="timing" :size="14" tone="soft" />Merksatz</div>
-  <h3 style="font-size: 1.45rem">Mikrostruktur ist die Uebersetzung von Kontext in Timing.</h3>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:1rem;margin-top:auto">
+    <div class="tv-kicker"><DeckIcon name="timing" :size="14" tone="soft" />Merksatz</div>
+    <h3 style="font-size:1.2rem;margin-top:0.3rem">Mikrostruktur ist die Uebersetzung von Kontext in Timing.</h3>
+  </div>
 </div>
 </div>
 
@@ -1621,14 +1655,16 @@ CTA/Loop: Price-Action-Checkliste.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-pa
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
+<div style="display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr;height:100%;gap:0">
+<div style="padding:1.3rem 2.5rem 0.5rem">
   <div class="tv-kicker"><DeckIcon name="review" :size="14" tone="soft" />Checkliste</div>
-  <h2 class="tv-title">Die Price-Action-Fragen vor jedem Entry</h2>
-  <div class="tv-check-grid" style="margin-top: 1rem">
+  <h2 class="tv-title" style="font-size:1.6rem;margin-top:0.3rem">Die Price-Action-Fragen vor jedem Entry</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0.7rem;padding:0.5rem 2.5rem">
 <div class="tv-check-card">
 <h4>Passt die Bewegung zum Ort?</h4>
 <p>Oder lese ich nur Action ohne Kontext?</p>
@@ -1645,12 +1681,11 @@ transition: fade
 <h4>Was muesste jetzt passieren?</h4>
 <p>Wenn ich keine klare Antwort habe, ist die Idee nicht reif genug.</p>
 </div>
-  </div>
 </div>
 
-<div class="tv-image-frame tv-image-frame-dark" style="align-self: center">
-  <img src="/assets/selected/chart-continuation.png" alt="Price Action Beispiel" style="width:100%;border-radius:0.75rem" />
-  <div class="tv-image-caption">Konstruktive Price Action: klare Impulse, geordnete Ruecklaeufe, gesunde Fortsetzung.</div>
+<div style="position:relative;overflow:hidden">
+  <img src="/assets/selected/chart-continuation.png" alt="Price Action Beispiel" style="height:100%;width:100%;object-fit:contain" />
+  <div class="tv-image-caption" style="position:absolute;bottom:0.8rem;left:1rem;right:1rem;background:rgba(0,0,0,0.78);padding:0.6rem 1rem;border-radius:0.5rem">Konstruktive Price Action: klare Impulse, geordnete Ruecklaeufe, gesunde Fortsetzung.</div>
 </div>
 </div>
 
@@ -1662,26 +1697,28 @@ Soll-Dauer: 3 Min.
 CTA/Loop: Bruecke zu Orderflow.
 -->
 
+
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-pa
 ---
 
-<div class="tv-two-column">
-<div class="tv-dark-band tv-panel-lg">
-  <div class="tv-kicker"><DeckIcon name="orderflow" :size="14" tone="soft" />Bruecke</div>
-  <h2 class="tv-title">Wenn Bias, Charakteristik und Price Action stehen, dann erst kommt Orderflow.</h2>
-  <p class="tv-subtitle" style="margin-top: 0.9rem">
-    Orderflow soll nicht die Idee erzeugen. Er soll bestaetigen, dass sie jetzt tatsaechlich lebt.
-  </p>
-</div>
-<div class="tv-panel tv-panel-lg">
-<div class="tv-overlay-badge">Uebergang</div>
-<p class="tv-subtitle" style="margin-top: 0.7rem">
-Damit wechseln wir von der Frage "Was ist wahrscheinlich?" zu "Ist das gerade wirklich aktiv?".
-</p>
-<div class="tv-tag-row" style="margin-top:0.9rem"><span class="tv-tag">Bias steht</span><span class="tv-tag">Charakteristik passt</span><span class="tv-tag">Price Action sauber</span><span class="tv-tag">→ Orderflow bestaetigt</span></div>
-</div>
+<div style="display: grid; grid-template-columns: 1fr; gap: 0;">
+  <div class="tv-panel tv-panel-lg" style="padding-bottom: 0.6rem">
+    <div class="tv-kicker"><DeckIcon name="orderflow" :size="14" tone="soft" />Bruecke</div>
+    <h2 class="tv-title" style="max-width: none">Wenn Bias, Charakteristik und Price Action stehen, dann erst kommt Orderflow.</h2>
+    <p class="tv-subtitle" style="margin-top: 0.9rem">
+      Orderflow soll nicht die Idee erzeugen. Er soll bestaetigen, dass sie jetzt tatsaechlich lebt.
+    </p>
+    <div class="tv-overlay-badge" style="margin-top: 1rem">Uebergang</div>
+    <p class="tv-subtitle" style="margin-top: 0.7rem">
+      Damit wechseln wir von der Frage "Was ist wahrscheinlich?" zu "Ist das gerade wirklich aktiv?".
+    </p>
+  </div>
+  <div class="tv-dark-band tv-panel-lg" style="padding-top: 0.8rem">
+    <div class="tv-tag-row"><span class="tv-tag">Bias steht</span><span class="tv-tag">Charakteristik passt</span><span class="tv-tag">Price Action sauber</span><span class="tv-tag">→ Orderflow bestaetigt</span></div>
+  </div>
 </div>
 
 <!--
@@ -1694,20 +1731,22 @@ CTA/Loop: Orderflow-Kapitel starten.
 
 ---
 layout: section
-transition: fade
+transition: slide-up
+class: tv-zone-orderflow
 ---
 
-<div>
-  <div class="tv-kicker"><DeckIcon name="orderflow" :size="14" tone="soft" />Kapitel 4</div>
-  <h1 class="tv-title-xl">Orderflow</h1>
-  <p class="tv-subtitle">Nicht fuehren lassen. Bestaetigen lassen.</p>
-  <div class="tv-tag-row" style="margin-top:1rem">
+<div style="display: grid; grid-template-columns: 1fr; gap: 0">
+  <div style="padding: 0 1rem">
+    <div class="tv-kicker"><DeckIcon name="orderflow" :size="14" tone="soft" />Kapitel 4</div>
+    <h1 class="tv-title-xl">Orderflow</h1>
+    <p class="tv-subtitle">Nicht fuehren lassen. Bestaetigen lassen.</p>
+    <div class="tv-tag-row" style="margin-top:1rem">
 <span class="tv-tag"><DeckIcon name="orderflow" :size="14" tone="soft" />Bestaetigung</span>
 <span class="tv-tag"><DeckIcon name="timing" :size="14" tone="soft" />Timing</span>
 <span class="tv-tag"><DeckIcon name="market" :size="14" tone="soft" />Absorption</span>
 <span class="tv-tag"><DeckIcon name="execution" :size="14" tone="soft" />Delta</span>
-  </div>
-<div class="tv-check-grid" style="margin-top: 1.2rem">
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 1.2rem">
 <div class="tv-check-card">
 <h4>Bestaetigung</h4>
 <p>Orderflow zeigt, ob die vorbereitete Idee gerade lebt oder stirbt.</p>
@@ -1720,19 +1759,20 @@ transition: fade
 <h4>Nicht-Bestaetigung</h4>
 <p>Kein Signal ist auch ein Signal. Geduld als Teil der Edge.</p>
 </div>
-</div>
-</div>
+    </div>
+  </div>
 
-<div class="tv-dark-band tv-panel-lg">
-  <div class="tv-overlay-badge">Execution-Layer</div>
-  <p class="tv-subtitle" style="margin-top: 0.7rem">
-    Jetzt geht es um Teilnahme, Absorption, Initiative und das Timing des Moments.
-  </p>
-  <div class="tv-tag-row">
+  <div class="tv-dark-band tv-panel-lg" style="margin-top: 1rem">
+    <div class="tv-overlay-badge">Execution-Layer</div>
+    <p class="tv-subtitle" style="margin-top: 0.7rem">
+      Jetzt geht es um Teilnahme, Absorption, Initiative und das Timing des Moments.
+    </p>
+    <div class="tv-tag-row">
 <span class="tv-tag"><DeckIcon name="orderflow" :size="14" tone="soft" />Teilnahme</span>
 <span class="tv-tag"><DeckIcon name="market" :size="14" tone="soft" />Absorption</span>
 <span class="tv-tag"><DeckIcon name="execution" :size="14" tone="soft" />Retest-Qualitaet</span>
 <span class="tv-tag"><DeckIcon name="risk" :size="14" tone="soft" />Scheitern erkennen</span>
+    </div>
   </div>
 </div>
 
@@ -1746,24 +1786,24 @@ CTA/Loop: Definition.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-orderflow
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
-  <div class="tv-kicker"><DeckIcon name="orderflow" :size="14" tone="soft" />Definition</div>
-  <h2 class="tv-title">Was Orderflow ist und was er nicht ist</h2>
-  <ul class="tv-bullet-list">
+<div style="display: grid; grid-template-columns: 1fr; gap: 0">
+  <div class="tv-panel tv-panel-lg">
+    <div class="tv-kicker"><DeckIcon name="orderflow" :size="14" tone="soft" />Definition</div>
+    <h2 class="tv-title" style="max-width: none">Was Orderflow ist und was er nicht ist</h2>
+    <ul class="tv-bullet-list" style="font-size: 1.15rem; line-height: 2.1">
 <li><strong>Ist:</strong> Echtzeit-Information ueber Teilnahme, Reaktion und Durchsetzungsfaehigkeit.</li>
 <li><strong>Ist nicht:</strong> ein magischer Trigger ohne Kontext.</li>
 <li><strong>Ist:</strong> ein Filter, der gute Ideen enger und schlechte Ideen frueher killt.</li>
-  </ul>
-</div>
-
-<div class="tv-dark-band tv-panel-lg">
-  <div class="tv-kicker"><DeckIcon name="risk" :size="14" tone="soft" />Gefahr</div>
-  <h3 style="font-size: 1.45rem">Wer nur auf Bubbles und Prints schaut, tradet haeufig das lauteste Geraeusch.</h3>
-</div>
+    </ul>
+  </div>
+  <div class="tv-dark-band tv-panel-lg" style="margin-top: 0">
+    <div class="tv-kicker"><DeckIcon name="risk" :size="14" tone="soft" />Gefahr</div>
+    <h3 style="font-size: 1.45rem">Wer nur auf Bubbles und Prints schaut, tradet haeufig das lauteste Geraeusch.</h3>
+  </div>
 </div>
 
 <!--
@@ -1776,33 +1816,18 @@ CTA/Loop: wann er wirklich relevant ist.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-orderflow
 ---
 
 <div class="tv-panel tv-panel-lg">
   <div class="tv-kicker"><DeckIcon name="timing" :size="14" tone="soft" />Timing</div>
   <h2 class="tv-title">Wann Orderflow am meisten Wert hat</h2>
-  <div class="tv-stage-grid" style="margin-top: 1rem">
-<div class="tv-stage-card">
-<div class="tv-overlay-badge">1</div>
-<h4>An Schluessel-Location</h4>
-<p>Dort, wo Location und Bias bereits Interesse erzeugen.</p>
-</div>
-<div class="tv-stage-card">
-<div class="tv-overlay-badge">2</div>
-<h4>Im Retest</h4>
-<p>Wenn du sehen willst, ob Akzeptanz oder Ablehnung wirklich lebt.</p>
-</div>
-<div class="tv-stage-card">
-<div class="tv-overlay-badge">3</div>
-<h4>Nach dem Sweep</h4>
-<p>Um Exhaustion von echter Fortsetzung zu trennen.</p>
-</div>
-<div class="tv-stage-card">
-<div class="tv-overlay-badge">4</div>
-<h4>Vor der Aggression</h4>
-<p>Damit Groesse und Timing begruendbar bleiben.</p>
-</div>
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-top: 1rem">
+<div class="tv-stage-card"><div class="tv-overlay-badge">1</div><h4>An Schluessel-Location</h4><p>Dort, wo Location und Bias bereits Interesse erzeugen.</p></div>
+<div class="tv-stage-card"><div class="tv-overlay-badge">2</div><h4>Im Retest</h4><p>Wenn du sehen willst, ob Akzeptanz oder Ablehnung wirklich lebt.</p></div>
+<div class="tv-stage-card"><div class="tv-overlay-badge">3</div><h4>Nach dem Sweep</h4><p>Um Exhaustion von echter Fortsetzung zu trennen.</p></div>
+<div class="tv-stage-card"><div class="tv-overlay-badge">4</div><h4>Vor der Aggression</h4><p>Damit Groesse und Timing begruendbar bleiben.</p></div>
   </div>
 </div>
 
@@ -1816,44 +1841,34 @@ CTA/Loop: Bestaetigungsmerkmale.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-orderflow
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
-  <div class="tv-kicker"><DeckIcon name="orderflow" :size="14" tone="soft" />Gesuchte Bestaetigungen</div>
-  <h2 class="tv-title">Woran Teilnahme fuer dich wirklich zaehlt</h2>
-  <ul class="tv-bullet-list" style="margin-top: 0.2rem">
+<div style="display: grid; grid-template-columns: 1fr; gap: 0">
+  <div class="tv-panel tv-panel-lg" style="padding-bottom: 0.5rem">
+    <div class="tv-kicker"><DeckIcon name="orderflow" :size="14" tone="soft" />Gesuchte Bestaetigungen</div>
+    <h2 class="tv-title" style="max-width: none">Woran Teilnahme fuer dich wirklich zaehlt</h2>
+    <ul class="tv-bullet-list" style="margin-top: 0.2rem">
 <li>Initiative in die erwartete Richtung</li>
 <li>Absorption oder Scheitern auf der Gegenseite</li>
 <li>konstruktiver Retest ohne sofortigen Kontrollverlust</li>
 <li>erneute Teilnahme nach dem ersten Signal</li>
-  </ul>
-  <div class="tv-contract-rail" style="margin-top: 0.72rem">
-<span>Initiative</span>
-<span>Absorption</span>
-<span>Retest</span>
-<span>Wiederteilnahme</span>
+    </ul>
+    <div class="tv-contract-rail" style="margin-top: 0.72rem">
+<span>Initiative</span><span>Absorption</span><span>Retest</span><span>Wiederteilnahme</span>
+    </div>
+    <div class="tv-kicker" style="margin-top: 1.1rem"><DeckIcon name="execution" :size="14" tone="soft" />Was das fuer dich bedeutet</div>
+    <h2 class="tv-title" style="max-width: none">Du brauchst Aktivierung, keine Perfektion</h2>
+    <p class="tv-subtitle" style="margin-top: 0.8rem">
+      Du wartest nicht auf Perfektion. Aber du wartest auf genug Beweise, dass dein Szenario gerade
+      nicht nur moeglich, sondern aktiv wird.
+    </p>
   </div>
-</div>
-<div class="tv-panel tv-panel-lg">
-  <div class="tv-kicker"><DeckIcon name="execution" :size="14" tone="soft" />Was das fuer dich bedeutet</div>
-  <h2 class="tv-title">Du brauchst Aktivierung, keine Perfektion</h2>
-  <p class="tv-subtitle" style="margin-top: 0.8rem">
-    Du wartest nicht auf Perfektion. Aber du wartest auf genug Beweise, dass dein Szenario gerade
-    nicht nur moeglich, sondern aktiv wird.
-  </p>
-  <div class="tv-proof-support-grid" style="margin-top: 0.78rem">
-<article class="tv-proof-support-card">
-<div class="tv-review-headline"><DeckIcon name="proof" :size="15" /><strong>Signal da</strong></div>
-<p>Das vorbereitete Szenario bekommt echte Teilnahme und verdient Aufmerksamkeit.</p>
-</article>
-<article class="tv-proof-support-card">
-<div class="tv-review-headline"><DeckIcon name="risk" :size="15" /><strong>Signal fehlt</strong></div>
-<p>Dann bleibt Geduld eine bessere Leistung als ein erzwungener Klick.</p>
-</article>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 0 1.2rem 1.2rem">
+<article class="tv-proof-support-card"><div class="tv-review-headline"><DeckIcon name="proof" :size="15" /><strong>Signal da</strong></div><p>Das vorbereitete Szenario bekommt echte Teilnahme und verdient Aufmerksamkeit.</p></article>
+<article class="tv-proof-support-card"><div class="tv-review-headline"><DeckIcon name="risk" :size="15" /><strong>Signal fehlt</strong></div><p>Dann bleibt Geduld eine bessere Leistung als ein erzwungener Klick.</p></article>
   </div>
-</div>
 </div>
 
 <!--
@@ -1866,44 +1881,34 @@ CTA/Loop: No-trade-Signale.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-orderflow
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
-  <div class="tv-kicker"><DeckIcon name="risk" :size="14" tone="soft" />Nicht-Bestaetigung</div>
-  <h2 class="tv-title">Wann Orderflow ein klares Nein bleibt</h2>
-  <ul class="tv-bullet-list" style="margin-top: 0.2rem">
+<div style="display: grid; grid-template-columns: 1.5fr 0.8fr; gap: 1rem; height: 100%">
+  <div class="tv-panel tv-panel-lg">
+    <div class="tv-kicker"><DeckIcon name="risk" :size="14" tone="soft" />Nicht-Bestaetigung</div>
+    <h2 class="tv-title">Wann Orderflow ein klares Nein bleibt</h2>
+    <ul class="tv-bullet-list" style="margin-top: 0.2rem">
 <li>starke Reaktion gegen dich direkt am Schluesselpunkt</li>
 <li>fehlende Teilnahme nach dem vermeintlichen Signal</li>
 <li>sofortige Ruecknahme und erneute Akzeptanz gegen deine Idee</li>
 <li>unsaubere Reads, bei denen du dir die Story zusammenwuenschen musst</li>
-  </ul>
-  <div class="tv-contract-rail" style="margin-top: 0.72rem">
-<span>Rejection</span>
-<span>keine Teilnahme</span>
-<span>Ruecknahme</span>
-<span>Story-Friktion</span>
+    </ul>
+    <div class="tv-contract-rail" style="margin-top: 0.72rem">
+<span>Rejection</span><span>keine Teilnahme</span><span>Ruecknahme</span><span>Story-Friktion</span>
+    </div>
+    <div class="tv-proof-support-grid" style="margin-top: 0.78rem">
+<article class="tv-proof-support-card"><div class="tv-review-headline"><DeckIcon name="timing" :size="15" /><strong>Wait</strong></div><p>Kein Greenlight ohne Teilnahme.</p></article>
+<article class="tv-proof-support-card"><div class="tv-review-headline"><DeckIcon name="review" :size="15" /><strong>Re-check</strong></div><p>Neu lesen statt dir die Story zusammenzuwuenschen.</p></article>
+    </div>
   </div>
-</div>
-<div class="tv-dark-band tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="risk" :size="14" tone="soft" />Merksatz</div>
-<h3 style="font-size: 1.45rem">Kein Signal ist auch ein Signal.</h3>
-<p class="tv-subtitle" style="margin-top: 0.8rem">
-Viele schlechte Trades waeren nie entstanden, wenn Nicht-Bestaetigung gleich ernst genommen worden waere.
-</p>
-<div class="tv-proof-support-grid" style="margin-top: 0.78rem">
-<article class="tv-proof-support-card">
-<div class="tv-review-headline"><DeckIcon name="timing" :size="15" /><strong>Wait</strong></div>
-<p>Kein Greenlight ohne Teilnahme.</p>
-</article>
-<article class="tv-proof-support-card">
-<div class="tv-review-headline"><DeckIcon name="review" :size="15" /><strong>Re-check</strong></div>
-<p>Neu lesen statt dir die Story zusammenzuwuenschen.</p>
-</article>
-</div>
-<div class="tv-note-line">Keine Bestaetigung ist auch eine Antwort. Geduld ist Teil der Edge.</div>
-</div>
+  <div class="tv-dark-band tv-panel-lg" style="display: flex; flex-direction: column; justify-content: center; text-align: center">
+    <div class="tv-kicker"><DeckIcon name="risk" :size="14" tone="soft" />Merksatz</div>
+    <h3 style="font-size: 1.45rem">Kein Signal ist auch ein Signal.</h3>
+    <p class="tv-subtitle" style="margin-top: 0.8rem">Viele schlechte Trades waeren nie entstanden, wenn Nicht-Bestaetigung gleich ernst genommen worden waere.</p>
+    <div class="tv-note-line">Keine Bestaetigung ist auch eine Antwort. Geduld ist Teil der Edge.</div>
+  </div>
 </div>
 
 <!--
@@ -1916,30 +1921,27 @@ CTA/Loop: Chart-Beispiel.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-orderflow
 ---
 
-<div class="tv-two-column">
-<div class="tv-image-frame tv-image-frame-dark">
-  <img src="/assets/selected/chart-orderflow-bubbles.png" alt="Orderflow Bubbles Beispiel" />
-  <div class="tv-image-caption">Bubble-/Orderflow-Beispiel aus dem Webinar-Masterdeck als bestaetigender Layer.</div>
-</div>
-
-<div class="tv-panel tv-panel-lg">
-  <div class="tv-kicker"><DeckIcon name="orderflow" :size="14" tone="soft" />Beispiel</div>
-  <h2 class="tv-title">Orderflow lesen wir nur noch gegen die vorbereitete Idee</h2>
-  <ul class="tv-bullet-list">
+<div style="display: grid; grid-template-columns: 1.8fr 0.7fr; gap: 0.8rem; height: 100%">
+  <div class="tv-image-frame tv-image-frame-dark" style="height: 100%; display: flex; flex-direction: column">
+    <img src="/assets/selected/chart-orderflow-bubbles.png" alt="Orderflow Bubbles Beispiel" style="flex: 1; object-fit: contain; min-height: 0" />
+    <div class="tv-image-caption">Bubble-/Orderflow-Beispiel aus dem Webinar-Masterdeck als bestaetigender Layer.</div>
+  </div>
+  <div class="tv-panel tv-panel-lg" style="display: flex; flex-direction: column; justify-content: center">
+    <div class="tv-kicker"><DeckIcon name="orderflow" :size="14" tone="soft" />Beispiel</div>
+    <h2 class="tv-title">Orderflow lesen wir nur noch gegen die vorbereitete Idee</h2>
+    <ul class="tv-bullet-list">
 <li>Wo sehe ich echte Teilnahme?</li>
 <li>Wo kippt die Gegenseite weg?</li>
 <li>Bleibt der Retest gesund oder bricht die Idee sofort zusammen?</li>
-  </ul>
-  <div class="tv-contract-rail" style="margin-top: 0.72rem">
-<span>Prepared idea</span>
-<span>Participation</span>
-<span>Retest</span>
-<span>Failure?</span>
+    </ul>
+    <div class="tv-contract-rail" style="margin-top: 0.72rem">
+<span>Prepared idea</span><span>Participation</span><span>Retest</span><span>Failure?</span>
+    </div>
   </div>
-</div>
 </div>
 
 <!--
@@ -1952,13 +1954,14 @@ CTA/Loop: komplette Execution-Kette.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-orderflow
 ---
 
 <div class="tv-panel tv-panel-lg">
   <div class="tv-kicker"><DeckIcon name="execution" :size="14" tone="soft" />Execution-Kette</div>
   <h2 class="tv-title">Vom Big Picture bis zum Entry in sechs Schritten</h2>
-  <div class="tv-stage-grid" style="margin-top: 1rem">
+  <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.7rem; margin-top: 1rem">
 <div class="tv-stage-card"><div class="tv-overlay-badge">1</div><h4>Makro-Bias</h4><p>grobes Spielfeld und dominant bessere Seite</p></div>
 <div class="tv-stage-card"><div class="tv-overlay-badge">2</div><h4>Intraday-Kontext</h4><p>Tagesidee, Location und Prioritaet</p></div>
 <div class="tv-stage-card"><div class="tv-overlay-badge">3</div><h4>Marktcharakteristik</h4><p>welche Story spielt sich gerade ab?</p></div>
@@ -1967,12 +1970,7 @@ transition: fade
 <div class="tv-stage-card"><div class="tv-overlay-badge">6</div><h4>Entry &amp; Management</h4><p>saubere Groesse, Risiko und Exit-Logik</p></div>
   </div>
   <div class="tv-contract-rail" style="margin-top: 1rem">
-<span>Bias</span>
-<span>Location</span>
-<span>Story</span>
-<span>Qualitaet</span>
-<span>Bestaetigung</span>
-<span>Disziplin</span>
+<span>Bias</span><span>Location</span><span>Story</span><span>Qualitaet</span><span>Bestaetigung</span><span>Disziplin</span>
   </div>
 </div>
 
@@ -1986,51 +1984,29 @@ CTA/Loop: Risiko und Invalidierung.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-orderflow
 ---
 
-<div class="tv-panel tv-panel-lg">
-  <div class="tv-section-band">
+<div style="display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 1rem; height: 100%">
+  <div class="tv-panel tv-panel-lg">
+    <div class="tv-section-band">
 <div>
 <div class="tv-kicker"><DeckIcon name="risk" :size="14" tone="soft" />Risiko</div>
 <h2 class="tv-title">Invalidierung und Management muessen schon vor dem Klick stehen</h2>
 </div>
 <div class="tv-overlay-badge">Pre-Trade Gate</div>
+    </div>
+    <div class="tv-step-ladder" style="margin-top: 1rem">
+<div class="tv-step-tile"><div class="tv-step-count">1</div><div><strong>Idee killen koennen</strong><p>Wo ist die Idee kaputt — was ist nur Rauschen?</p></div></div>
+<div class="tv-step-tile"><div class="tv-step-count">2</div><div><strong>Groesse begrenzen</strong><p>Wie gross bei solider, aber nicht perfekter Bestaetigung?</p></div></div>
+<div class="tv-step-tile"><div class="tv-step-count">3</div><div><strong>Management vordenken</strong><p>Disziplin entsteht vor dem Klick, nicht danach.</p></div></div>
+    </div>
   </div>
-  <div class="tv-compare-grid">
-<div class="tv-step-ladder">
-<div class="tv-step-tile">
-        <div class="tv-step-count">1</div>
-        <div>
-          <strong>Idee killen koennen</strong>
-          <p>Wo ist die Idee kaputt — was ist nur Rauschen?</p>
-        </div>
-</div>
-<div class="tv-step-tile">
-        <div class="tv-step-count">2</div>
-        <div>
-          <strong>Groesse begrenzen</strong>
-          <p>Wie gross bei solider, aber nicht perfekter Bestaetigung?</p>
-        </div>
-</div>
-<div class="tv-step-tile">
-        <div class="tv-step-count">3</div>
-        <div>
-          <strong>Management vordenken</strong>
-          <p>Disziplin entsteht vor dem Klick, nicht danach.</p>
-        </div>
-</div>
-</div>
-
-<div class="tv-filter-gate">
+  <div class="tv-filter-gate" style="display: flex; flex-direction: column; justify-content: center; padding: 2rem; height: 100%">
 <h4>Management ist vorher definierte Disziplin.</h4>
 <p>Deshalb wird Risiko als Gate behandelt, nicht als Nachtrag.</p>
-<div class="tv-phase-items" style="margin-top: 0.9rem">
-        <span>Kill-Level</span>
-        <span>Size</span>
-        <span>Exit-Logik</span>
-</div>
-</div>
+<div class="tv-phase-items" style="margin-top: 0.9rem"><span>Kill-Level</span><span>Size</span><span>Exit-Logik</span></div>
   </div>
 </div>
 
@@ -2044,7 +2020,8 @@ CTA/Loop: End-to-End-Beispiel.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-orderflow
 ---
 
 <div class="tv-panel tv-panel-lg">
@@ -2055,25 +2032,18 @@ transition: fade
 </div>
 <div class="tv-overlay-badge">A++ Filter</div>
   </div>
-  <div class="tv-compare-grid">
-<div class="tv-step-ladder">
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 1rem">
 <div class="tv-step-tile"><div class="tv-step-count">1</div><div><strong>Makro sagt Seite</strong><p>hier liegt die dominante Wahrscheinlichkeitsrichtung</p></div></div>
 <div class="tv-step-tile"><div class="tv-step-count">2</div><div><strong>Intraday bringt Location</strong><p>der Tag fuehrt uns an eine relevante Zone</p></div></div>
 <div class="tv-step-tile"><div class="tv-step-count">3</div><div><strong>Sweep zeigt Erschoepfung</strong><p>die Gegenseite verliert an Durchsetzung</p></div></div>
 <div class="tv-step-tile"><div class="tv-step-count">4</div><div><strong>Price Action bleibt konstruktiv</strong><p>die Erwartung bleibt gesund und lesbar</p></div></div>
 <div class="tv-step-tile"><div class="tv-step-count">5</div><div><strong>Orderflow bestaetigt Teilnahme</strong><p>die vorbereitete Idee wird jetzt wirklich aktiv</p></div></div>
 <div class="tv-step-tile"><div class="tv-step-count">6</div><div><strong>Entry folgt logisch</strong><p>Risiko, Groesse und Management sind bereits geklaert</p></div></div>
-</div>
-
-<div class="tv-filter-gate">
+  </div>
+  <div class="tv-filter-gate" style="margin-top: 1.2rem; padding: 1.2rem">
 <h4>Die Wiederholbarkeit der Leselogik ist die Edge.</h4>
 <p>Erst wenn alle Layer gruen sind, verdient das Setup Aufmerksamkeit.</p>
-<div class="tv-phase-items" style="margin-top: 0.9rem">
-        <span>Bias passt</span>
-        <span>Location passt</span>
-        <span>Flow passt</span>
-</div>
-</div>
+<div class="tv-phase-items" style="margin-top: 0.9rem"><span>Bias passt</span><span>Location passt</span><span>Flow passt</span></div>
   </div>
 </div>
 
@@ -2087,33 +2057,28 @@ CTA/Loop: System-Blueprint vor Abschluss verdichten.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-orderflow
 ---
 
-<div class="tv-panel tv-panel-lg">
-  <div class="tv-section-band">
+<div style="display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 1rem; height: 100%">
+  <div class="tv-panel tv-panel-lg">
+    <div class="tv-section-band">
 <div>
 <div class="tv-kicker"><DeckIcon name="execution" :size="14" tone="soft" />Freigabe-Blueprint</div>
 <h2 class="tv-title">Wann ein Setup wirklich gruen wird</h2>
 </div>
 <div class="tv-overlay-badge">Readiness statt Bauchgefuehl</div>
-  </div>
-  <div class="tv-grid tv-grid-2" style="margin-top: 1rem">
-<div>
-<div class="tv-image-frame tv-image-frame-dark">
+    </div>
+    <div class="tv-image-frame tv-image-frame-dark" style="margin-top: 1rem">
         <img src="/assets/selected/hero-orderflow.png" alt="Orderflow und Entry" />
         <div class="tv-image-caption">Der Entry ist das letzte Glied der Kette, nicht der Anfang der Idee.</div>
-</div>
-<div class="tv-contract-rail" style="margin-top: 0.9rem">
-        <span>Bias</span>
-        <span>Price Action</span>
-        <span>Orderflow</span>
-        <span>Greenlight</span>
-</div>
-</div>
-
-<SetupScoreboard />
+    </div>
+    <div class="tv-contract-rail" style="margin-top: 0.9rem">
+<span>Bias</span><span>Price Action</span><span>Orderflow</span><span>Greenlight</span>
+    </div>
   </div>
+  <div style="display: flex; align-items: center"><SetupScoreboard /></div>
 </div>
 
 <!--
@@ -2126,52 +2091,31 @@ CTA/Loop: Debrief und Verknuepfung ins Angebotssystem.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-orderflow
 ---
 
-<div class="tv-two-column">
-<div class="tv-panel tv-panel-lg">
-  <div class="tv-kicker"><DeckIcon name="review" :size="14" tone="soft" />Debrief</div>
-  <h2 class="tv-title">Woran du merkst, dass das System sitzt</h2>
-  <div class="tv-review-grid" style="margin-top: 1rem">
-<article class="tv-review-card">
-<div class="tv-review-headline"><strong>Erklaerbar</strong></div>
-<p>Du kannst eine Idee in klaren Saetzen erklaeren, ohne sie herbeizureden.</p>
-<div class="tv-review-mini">Story sitzt</div>
-</article>
-<article class="tv-review-card">
-<div class="tv-review-headline"><strong>Nicht erzwungen</strong></div>
-<p>Der Entry fuehlt sich freigegeben an und nicht wie ein spaetes Hinterherspringen.</p>
-<div class="tv-review-mini">Kein Zwangs-Trade</div>
-</article>
-<article class="tv-review-card">
-<div class="tv-review-headline"><strong>Saubere Grenze</strong></div>
-<p>Invalidierung, Stop und Groesse sind vorher klar und nicht improvisiert.</p>
-<div class="tv-review-mini">Grenzen stehen</div>
-</article>
-<article class="tv-review-card">
-<div class="tv-review-headline"><strong>Review-faehig</strong></div>
-<p>Nach dem Trade kannst du Prozessfehler von Marktfehlern sauber trennen.</p>
-<div class="tv-review-mini">Lernen statt raten</div>
-</article>
+<div style="display: grid; grid-template-columns: 1fr; gap: 0">
+  <div class="tv-panel tv-panel-lg" style="padding-bottom: 0.5rem">
+    <div class="tv-kicker"><DeckIcon name="review" :size="14" tone="soft" />Debrief</div>
+    <h2 class="tv-title" style="max-width: none">Woran du merkst, dass das System sitzt</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-top: 1rem">
+<article class="tv-review-card"><div class="tv-review-headline"><strong>Erklaerbar</strong></div><p>Du kannst eine Idee in klaren Saetzen erklaeren, ohne sie herbeizureden.</p><div class="tv-review-mini">Story sitzt</div></article>
+<article class="tv-review-card"><div class="tv-review-headline"><strong>Nicht erzwungen</strong></div><p>Der Entry fuehlt sich freigegeben an und nicht wie ein spaetes Hinterherspringen.</p><div class="tv-review-mini">Kein Zwangs-Trade</div></article>
+<article class="tv-review-card"><div class="tv-review-headline"><strong>Saubere Grenze</strong></div><p>Invalidierung, Stop und Groesse sind vorher klar und nicht improvisiert.</p><div class="tv-review-mini">Grenzen stehen</div></article>
+<article class="tv-review-card"><div class="tv-review-headline"><strong>Review-faehig</strong></div><p>Nach dem Trade kannst du Prozessfehler von Marktfehlern sauber trennen.</p><div class="tv-review-mini">Lernen statt raten</div></article>
+    </div>
   </div>
-</div>
-
-<div class="tv-dark-band tv-panel-lg tv-loop-panel">
-  <div class="tv-kicker"><DeckIcon name="roadmap" :size="14" tone="soft" />Loop 3</div>
-  <h3 style="font-size: 1.5rem">Die eigentliche Entwicklung passiert dann in der Wiederholung und Begleitung.</h3>
-  <p class="tv-subtitle" style="margin-top: 0.8rem">
-    Genau dort werden Mastermind, Excellence oder Bootcamp relevant.
-  </p>
-  <FlowDiagram
-    :cols="1"
-    :steps="[
+  <div class="tv-dark-band tv-panel-lg tv-loop-panel">
+    <div class="tv-kicker"><DeckIcon name="roadmap" :size="14" tone="soft" />Loop 3</div>
+    <h3 style="font-size: 1.5rem">Die eigentliche Entwicklung passiert dann in der Wiederholung und Begleitung.</h3>
+    <p class="tv-subtitle" style="margin-top: 0.8rem">Genau dort werden Mastermind, Excellence oder Bootcamp relevant.</p>
+    <FlowDiagram :cols="1" :steps="[
       { icon: 'community', title: 'Wiederholung', detail: 'Dieselben Standards taeglich einhalten.' },
       { icon: 'review', title: 'Begleitung', detail: 'Fehler sichtbar machen, solange sie klein sind.' },
       { icon: 'proof', title: 'Intensivierung', detail: 'Daraus werden Mastermind, Excellence und Bootcamp relevant.' }
-    ]"
-  />
-</div>
+    ]" />
+  </div>
 </div>
 
 <!--
@@ -2185,10 +2129,11 @@ CTA/Loop: Reset vorbereiten.
 ---
 layout: center
 transition: fade
+class: tv-zone-reset
 ---
 
-<div class="tv-reset">
-  <div class="tv-dark-band tv-panel-lg tv-center-note">
+<div class="tv-reset" style="width: 100%">
+  <div class="tv-dark-band tv-panel-lg tv-center-note" style="width: 100%">
 <div class="tv-section-band">
 <div>
         <div class="tv-kicker"><DeckIcon name="reset" :size="14" tone="soft" />Reset</div>
@@ -2196,22 +2141,11 @@ transition: fade
 </div>
 <div class="tv-overlay-badge">Re-Entry danach: Transformation &rarr; Routing &rarr; CTA</div>
 </div>
-<p>
-      Kurz aufstehen, Wasser holen, Schultern lockern. Danach wird aus Marktlogik wieder Produktlogik.
-</p>
-<div class="tv-check-grid" style="margin-top: 1rem; text-align: left">
-<div class="tv-check-card">
-        <div class="tv-review-headline"><strong>Bewegen</strong></div>
-        <p>Aufstehen, Blick vom Screen loesen.</p>
-</div>
-<div class="tv-check-card">
-        <div class="tv-review-headline"><strong>Wasser holen</strong></div>
-        <p>Energie aufladen vor dem Close-Run.</p>
-</div>
-<div class="tv-check-card">
-        <div class="tv-review-headline"><strong>Neu fokussieren</strong></div>
-        <p>Dann folgen Transformation, Routing und finaler CTA.</p>
-</div>
+<p>Kurz aufstehen, Wasser holen, Schultern lockern. Danach wird aus Marktlogik wieder Produktlogik.</p>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; text-align: left">
+<div class="tv-check-card"><div class="tv-review-headline"><strong>Bewegen</strong></div><p>Aufstehen, Blick vom Screen loesen.</p></div>
+<div class="tv-check-card"><div class="tv-review-headline"><strong>Wasser holen</strong></div><p>Energie aufladen vor dem Close-Run.</p></div>
+<div class="tv-check-card"><div class="tv-review-headline"><strong>Neu fokussieren</strong></div><p>Dann folgen Transformation, Routing und finaler CTA.</p></div>
 </div>
   </div>
 </div>
@@ -2226,38 +2160,22 @@ CTA/Loop: Wiedereinstieg in Transformation und Close.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
-<div class="tv-two-column">
-  <div class="tv-dark-band tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="roadmap" :size="14" tone="soft" />Transformation</div>
-<h2 class="tv-title">Der eigentliche Sprung ist nicht mehr Mut. Es ist mehr Klarheit.</h2>
-<p class="tv-subtitle" style="margin-top: 0.8rem">
-      Trader scheitern daran, dass sie kein stabiles Modell haben, auf das sie sich stuetzen koennen.
-</p>
-<div class="tv-note-line">Klarheit senkt Aktivitaet und macht aus Input ein System.</div>
+<div style="display: grid; grid-template-columns: 1fr; gap: 0">
+  <div class="tv-dark-band tv-panel-lg" style="padding-bottom: 0.6rem">
+    <div class="tv-kicker"><DeckIcon name="roadmap" :size="14" tone="soft" />Transformation</div>
+    <h2 class="tv-title" style="max-width: none">Der eigentliche Sprung ist nicht mehr Mut. Es ist mehr Klarheit.</h2>
+    <p class="tv-subtitle" style="margin-top: 0.8rem">Trader scheitern daran, dass sie kein stabiles Modell haben, auf das sie sich stuetzen koennen.</p>
+    <div class="tv-note-line">Klarheit senkt Aktivitaet und macht aus Input ein System.</div>
   </div>
-
-  <div class="tv-panel tv-panel-lg">
-<div class="tv-review-grid" style="margin-top: 0.2rem">
-<article class="tv-review-card">
-        <div class="tv-review-headline"><strong>von impulsiv zu selektiv</strong></div>
-        <p>Warten auf klare Freigaben statt jedem Setup hinterherjagen.</p>
-</article>
-<article class="tv-review-card">
-        <div class="tv-review-headline"><strong>von Setup-Suche zu Marktlesen</strong></div>
-        <p>Erst Story lesen, dann Trigger suchen.</p>
-</article>
-<article class="tv-review-card">
-        <div class="tv-review-headline"><strong>von Ueberforderung zu Priorisierung</strong></div>
-        <p>Wichtiges bleibt sichtbar, Rauschen verliert Gewicht.</p>
-</article>
-<article class="tv-review-card">
-        <div class="tv-review-headline"><strong>von Einsamkeit zu Begleitung</strong></div>
-        <p>Wiederholung und Feedback verankern Standards.</p>
-</article>
-</div>
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; padding: 1rem 1.2rem">
+<article class="tv-review-card"><div class="tv-review-headline"><strong>von impulsiv zu selektiv</strong></div><p>Warten auf klare Freigaben statt jedem Setup hinterherjagen.</p></article>
+<article class="tv-review-card"><div class="tv-review-headline"><strong>von Setup-Suche zu Marktlesen</strong></div><p>Erst Story lesen, dann Trigger suchen.</p></article>
+<article class="tv-review-card"><div class="tv-review-headline"><strong>von Ueberforderung zu Priorisierung</strong></div><p>Wichtiges bleibt sichtbar, Rauschen verliert Gewicht.</p></article>
+<article class="tv-review-card"><div class="tv-review-headline"><strong>von Einsamkeit zu Begleitung</strong></div><p>Wiederholung und Feedback verankern Standards.</p></article>
   </div>
 </div>
 
@@ -2271,20 +2189,16 @@ CTA/Loop: Produktlogik anschliessen.
 
 ---
 layout: offer
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
 <div class="tv-panel tv-panel-lg">
   <div class="tv-section-band">
-<div>
-<div class="tv-kicker"><DeckIcon name="roadmap" :size="14" tone="soft" />Produkt-Fit</div>
-<h2 class="tv-title">Welcher naechste Schritt fuer wen Sinn macht</h2>
-</div>
+<div><div class="tv-kicker"><DeckIcon name="roadmap" :size="14" tone="soft" />Produkt-Fit</div><h2 class="tv-title">Welcher naechste Schritt fuer wen Sinn macht</h2></div>
 <div class="tv-overlay-badge">Routing statt Bauchladen</div>
   </div>
-  <p class="tv-subtitle" style="margin-top: 0.8rem">
-    Jedes Format loest eine andere Luecke. Die Frage ist, was heute dein naechster sauberer Schritt ist.
-  </p>
+  <p class="tv-subtitle" style="margin-top: 0.8rem">Jedes Format loest eine andere Luecke. Die Frage ist, was heute dein naechster sauberer Schritt ist.</p>
   <ProductRoutingMap />
   <div class="tv-note-line">Bias schafft Orientierung. Orderflow schafft Bestaetigung. Begleitung schafft Wiederholung. Bootcamp schafft Verdichtung.</div>
 </div>
@@ -2299,21 +2213,15 @@ CTA/Loop: Bonus-Strecke oeffnen.
 
 ---
 layout: offer
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
-<BonusBundleSlide
-  kicker="Bonuspaket 1"
-  title="Die ersten drei Boni geben dir sofort Struktur fuer die taegliche Vorbereitung"
-  intro="Diese Extras sind nicht Deko. Sie sorgen dafuer, dass Analyse und Vorbereitung sofort sauberer werden."
-  badge="Nur im Live-Launch"
-  summary="Routine, Journal und Analyse-Templates sorgen dafuer, dass nicht nur Wissen da ist, sondern ein taeglicher Prozess."
-  :items="[
+<BonusBundleSlide kicker="Bonuspaket 1" title="Die ersten drei Boni geben dir sofort Struktur fuer die taegliche Vorbereitung" intro="Diese Extras sind nicht Deko. Sie sorgen dafuer, dass Analyse und Vorbereitung sofort sauberer werden." badge="Nur im Live-Launch" summary="Routine, Journal und Analyse-Templates sorgen dafuer, dass nicht nur Wissen da ist, sondern ein taeglicher Prozess." :items="[
     { icon: 'review', title: 'Workbook', body: 'Deine taegliche Bias-Routine Schritt fuer Schritt fuer Vorbereitung und Review.' },
     { icon: 'roadmap', title: 'Trade Tracer', body: 'Das begleitende Journal, damit aus Analyse ein sauberer Prozess wird.' },
     { icon: 'structure', title: 'Muster-Analyse-Protokolle', body: 'Beispiele und Templates, damit gute Analysen reproduzierbar werden.' }
-  ]"
-/>
+  ]" />
 
 <!--
 Ziel: erste Bonus-Haelfte als sofortigen Strukturgewinn zeigen.
@@ -2325,21 +2233,15 @@ CTA/Loop: Bonus-Haelfte zwei.
 
 ---
 layout: offer
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
-<BonusBundleSlide
-  kicker="Bonuspaket 2"
-  title="Die zweite Bonus-Haelfte bringt Wiederholung, Nacharbeit und mehr Marktnaehe"
-  intro="Hier geht es um Verankerung: nacharbeiten, vertiefen und nicht wieder in altes Chaos zurueckfallen."
-  badge="Nur fuer Webinar-Teilnehmer"
-  summary="Aufzeichnung, Intensiv-Webinar und Community-/Live-Input sorgen dafuer, dass das Gelernte nicht nach dem Webinar verpufft."
-  :items="[
+<BonusBundleSlide kicker="Bonuspaket 2" title="Die zweite Bonus-Haelfte bringt Wiederholung, Nacharbeit und mehr Marktnaehe" intro="Hier geht es um Verankerung: nacharbeiten, vertiefen und nicht wieder in altes Chaos zurueckfallen." badge="Nur fuer Webinar-Teilnehmer" summary="Aufzeichnung, Intensiv-Webinar und Community-/Live-Input sorgen dafuer, dass das Gelernte nicht nach dem Webinar verpufft." :items="[
     { icon: 'timing', title: 'Webinar-Aufzeichnung', body: 'Zum jederzeitigen Nacharbeiten, damit kein wichtiger Teil verloren geht.' },
     { icon: 'bias', title: '4h BIAS Workshop', body: 'Ein exklusives Vertiefungs-Webinar, das Routinen, Checklisten und Bias-Logik noch klarer macht.' },
     { icon: 'community', title: 'Community & Live-Updates', body: 'Mehr Marktnaehe durch taeglichen Input, Updates und Live-Beispiele.' }
-  ]"
-/>
+  ]" />
 
 <!--
 Ziel: zweite Bonus-Haelfte als Umsetzungs- und Wiederholungshebel zeigen.
@@ -2351,62 +2253,21 @@ CTA/Loop: Gesamtbild der Bonus-Logik.
 
 ---
 layout: offer
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
 <div class="tv-panel tv-panel-lg">
   <div class="tv-kicker"><DeckIcon name="proof" :size="14" tone="soft" />Bonuspaket komplett</div>
   <h2 class="tv-title">6 Bausteine, die aus Wissen echte Umsetzung machen</h2>
   <div class="tv-overlay-badge" style="margin-top: 0.6rem; margin-bottom: 1.1rem">Webinar-exklusiv</div>
-  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem">
-<div class="tv-route-card is-warm">
-<div class="tv-route-top">
-        <div>
-          <h4>Workbook</h4>
-          <p>Taegliche Bias-Routine. Schritt fuer Schritt, jeden Morgen einsetzbar.</p>
-        </div>
-</div>
-</div>
-<div class="tv-route-card is-signal">
-<div class="tv-route-top">
-        <div>
-          <h4>Trade Tracer</h4>
-          <p>Sauberes Journal fuer den taeglichen Prozess und Review.</p>
-        </div>
-</div>
-</div>
-<div class="tv-route-card">
-<div class="tv-route-top">
-        <div>
-          <h4>Analyse-Protokolle</h4>
-          <p>Templates und Beispiel-Reads fuer reproduzierbare Analysen.</p>
-        </div>
-</div>
-</div>
-<div class="tv-route-card">
-<div class="tv-route-top">
-        <div>
-          <h4>Aufzeichnung</h4>
-          <p>Jeder Teil jederzeit wiederholbar. Kein Inhaltsblock geht verloren.</p>
-        </div>
-</div>
-</div>
-<div class="tv-route-card is-gold">
-<div class="tv-route-top">
-        <div>
-          <h4>4h BIAS Workshop</h4>
-          <p>Exklusives Vertiefungswebinar direkt nach dem Launch.</p>
-        </div>
-</div>
-</div>
-<div class="tv-route-card is-soft">
-<div class="tv-route-top">
-        <div>
-          <h4>Community &amp; Live</h4>
-          <p>Taeglicher Input, Updates und Live-Beispiele fuer mehr Marktnaehe.</p>
-        </div>
-</div>
-</div>
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem">
+<div class="tv-route-card is-warm"><div class="tv-route-top"><div><h4>Workbook</h4><p>Taegliche Bias-Routine. Schritt fuer Schritt, jeden Morgen einsetzbar.</p></div></div></div>
+<div class="tv-route-card is-signal"><div class="tv-route-top"><div><h4>Trade Tracer</h4><p>Sauberes Journal fuer den taeglichen Prozess und Review.</p></div></div></div>
+<div class="tv-route-card"><div class="tv-route-top"><div><h4>Analyse-Protokolle</h4><p>Templates und Beispiel-Reads fuer reproduzierbare Analysen.</p></div></div></div>
+<div class="tv-route-card"><div class="tv-route-top"><div><h4>Aufzeichnung</h4><p>Jeder Teil jederzeit wiederholbar. Kein Inhaltsblock geht verloren.</p></div></div></div>
+<div class="tv-route-card is-gold"><div class="tv-route-top"><div><h4>4h BIAS Workshop</h4><p>Exklusives Vertiefungswebinar direkt nach dem Launch.</p></div></div></div>
+<div class="tv-route-card is-soft"><div class="tv-route-top"><div><h4>Community &amp; Live</h4><p>Taeglicher Input, Updates und Live-Beispiele fuer mehr Marktnaehe.</p></div></div></div>
   </div>
 </div>
 
@@ -2420,7 +2281,8 @@ CTA/Loop: Proof kurz vor finalem CTA.
 
 ---
 layout: proof
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
 <ProofWallSlide />
@@ -2435,7 +2297,8 @@ CTA/Loop: finaler Offer-Run.
 
 ---
 layout: offer
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
 <FinalCtaSlide />
@@ -2450,37 +2313,25 @@ CTA/Loop: final.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
-<div class="tv-two-column">
-  <div class="tv-panel tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="review" :size="14" tone="soft" />Scripted FAQ</div>
-<h2 class="tv-title">Die drei haeufigsten Fragen</h2>
-<div class="tv-card-stack" style="margin-top: 1rem">
-<div class="tv-chip-card">
-        <h4>Ist das fuer Anfaenger?</h4>
-        <p>Ja, wenn du bereit bist, Marktlogik sauber von Grund auf zu lernen.</p>
-</div>
-<div class="tv-chip-card">
-        <h4>Was, wenn ich schon mehrere Programme gemacht habe?</h4>
-        <p>Dann ist saubere Ordnung zwischen Bias und Execution oft der groesste Hebel.</p>
-</div>
-<div class="tv-chip-card">
-        <h4>Wird mir im Gespraech direkt etwas verkauft?</h4>
-        <p>Nein. Erst Klarheit ueber Status und sinnvollsten Weg.</p>
-</div>
-</div>
+<div style="display: grid; grid-template-columns: 1fr; gap: 0">
+  <div class="tv-panel tv-panel-lg" style="padding-bottom: 0.5rem">
+    <div class="tv-kicker"><DeckIcon name="review" :size="14" tone="soft" />Scripted FAQ</div>
+    <h2 class="tv-title" style="max-width: none">Die drei haeufigsten Fragen</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem">
+<div class="tv-chip-card"><h4>Ist das fuer Anfaenger?</h4><p>Ja, wenn du bereit bist, Marktlogik sauber von Grund auf zu lernen.</p></div>
+<div class="tv-chip-card"><h4>Was, wenn ich schon mehrere Programme gemacht habe?</h4><p>Dann ist saubere Ordnung zwischen Bias und Execution oft der groesste Hebel.</p></div>
+<div class="tv-chip-card"><h4>Wird mir im Gespraech direkt etwas verkauft?</h4><p>Nein. Erst Klarheit ueber Status und sinnvollsten Weg.</p></div>
+    </div>
   </div>
-
   <div class="tv-dark-band tv-panel-lg">
-<div class="tv-kicker"><DeckIcon name="call" :size="14" tone="soft" />Abschluss</div>
-<h3 style="font-size: 1.55rem">Wenn dir heute Struktur gefehlt hat, ist jetzt der richtige Zeitpunkt.</h3>
-<p class="tv-subtitle" style="margin-top: 0.8rem">QR scannen oder direkt auf traivend.com/kontakt gehen.</p>
-<div class="tv-cta-row">
-<div class="tv-button">Jetzt Gespraech sichern</div>
-<p class="tv-slide-note" style="margin-top: 0.6rem">30 Minuten. Unverbindlich. Kein Pitch.</p>
-</div>
+    <div class="tv-kicker"><DeckIcon name="call" :size="14" tone="soft" />Abschluss</div>
+    <h3 style="font-size: 1.55rem">Wenn dir heute Struktur gefehlt hat, ist jetzt der richtige Zeitpunkt.</h3>
+    <p class="tv-subtitle" style="margin-top: 0.8rem">QR scannen oder direkt auf traivend.com/kontakt gehen.</p>
+    <div class="tv-cta-row"><div class="tv-button">Jetzt Gespraech sichern</div><p class="tv-slide-note" style="margin-top: 0.6rem">30 Minuten. Unverbindlich. Kein Pitch.</p></div>
   </div>
 </div>
 
@@ -2494,7 +2345,8 @@ CTA/Loop: finaler Abschluss.
 
 ---
 layout: section
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
 <div>
@@ -2533,43 +2385,24 @@ CTA/Loop: none.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
-<div class="tv-panel tv-panel-lg">
-  <div class="tv-kicker"><DeckIcon name="proof" :size="14" tone="soft" />Proof Backup</div>
-  <h2 class="tv-title">Zusatzargumente fuer Vertrauen</h2>
-  <div class="tv-stage-grid" style="margin-top: 1rem">
-<div class="tv-stage-card">
-<div class="tv-overlay-badge">Community</div>
-<h4>1.158+ Trader</h4>
-<p>Aktive Family mit regelmaessigem Austausch und gemeinsamen Analysen.</p>
-</div>
-<div class="tv-stage-card">
-<div class="tv-overlay-badge">Live</div>
-<h4>5x / Woche Live</h4>
-<p>Livetrading und FAQ-Webinare als laufender Trading-Anker.</p>
-</div>
-<div class="tv-stage-card">
-<div class="tv-overlay-badge">Tiefe</div>
-<h4>4 Coaches</h4>
-<p>Keine anonyme Content-Plattform, sondern mehrere Ansprechpartner mit echtem Track Record.</p>
-</div>
-<div class="tv-stage-card">
-<div class="tv-overlay-badge">Ergebnis</div>
-<h4>ueber 2,4 Mio. EUR</h4>
-<p>Dokumentierte Auszahlungen laut Website. Nachvollziehbar und oeffentlich.</p>
-</div>
+<div style="display: grid; grid-template-columns: 1fr; gap: 0">
+  <div class="tv-panel tv-panel-lg" style="padding-bottom: 0.4rem">
+    <div class="tv-kicker"><DeckIcon name="proof" :size="14" tone="soft" />Proof Backup</div>
+    <h2 class="tv-title" style="max-width: none">Zusatzargumente fuer Vertrauen</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-top: 1rem">
+<div class="tv-stage-card"><div class="tv-overlay-badge">Community</div><h4>1.158+ Trader</h4><p>Aktive Family mit regelmaessigem Austausch und gemeinsamen Analysen.</p></div>
+<div class="tv-stage-card"><div class="tv-overlay-badge">Live</div><h4>5x / Woche Live</h4><p>Livetrading und FAQ-Webinare als laufender Trading-Anker.</p></div>
+<div class="tv-stage-card"><div class="tv-overlay-badge">Tiefe</div><h4>4 Coaches</h4><p>Keine anonyme Content-Plattform, sondern mehrere Ansprechpartner mit echtem Track Record.</p></div>
+<div class="tv-stage-card"><div class="tv-overlay-badge">Ergebnis</div><h4>ueber 2,4 Mio. EUR</h4><p>Dokumentierte Auszahlungen laut Website. Nachvollziehbar und oeffentlich.</p></div>
+    </div>
   </div>
-  <div class="tv-tag-row" style="margin-top: 1rem">
-<div class="tv-image-frame" style="max-width: 18rem; margin-top: 0.6rem">
-<img src="/assets/selected/proof-payout-certificate.jpg" alt="Payout-Zertifikat" />
-<div class="tv-image-caption">Dokumentierte Auszahlung &mdash; Beispiel aus der Community</div>
-</div>
-<div class="tv-image-frame" style="max-width: 18rem; margin-top: 0.6rem">
-<img src="/assets/selected/proof-rise-email.jpg" alt="RISE-Konfirmation" />
-<div class="tv-image-caption">RISE-Bestaetigung &mdash; externer Nachweis</div>
-</div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 0.8rem 1.2rem 1.2rem">
+    <div class="tv-image-frame" style="width: 100%"><img src="/assets/selected/proof-payout-certificate.jpg" alt="Payout-Zertifikat" style="width: 100%; object-fit: contain" /><div class="tv-image-caption">Dokumentierte Auszahlung &mdash; Beispiel aus der Community</div></div>
+    <div class="tv-image-frame" style="width: 100%"><img src="/assets/selected/proof-rise-email.jpg" alt="RISE-Konfirmation" style="width: 100%; object-fit: contain" /><div class="tv-image-caption">RISE-Bestaetigung &mdash; externer Nachweis</div></div>
   </div>
 </div>
 
@@ -2583,16 +2416,16 @@ CTA/Loop: none.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
-<div class="tv-two-column">
-  <div class="tv-image-frame tv-image-frame-dark">
-<img src="/assets/selected/chart-bias-context.png" alt="Bias Backup Chart" />
+<div style="display: grid; grid-template-columns: 1.6fr 0.7fr; gap: 0.8rem; height: 100%">
+  <div class="tv-image-frame tv-image-frame-dark" style="height: 100%; display: flex; flex-direction: column">
+<img src="/assets/selected/chart-bias-context.png" alt="Bias Backup Chart" style="flex: 1; object-fit: contain; min-height: 0" />
 <div class="tv-image-caption">Bias-Backup fuer Rueckfragen zur konkreten Einordnung.</div>
   </div>
-
-  <div class="tv-panel tv-panel-lg">
+  <div class="tv-panel tv-panel-lg" style="display: flex; flex-direction: column; justify-content: center">
 <div class="tv-kicker"><DeckIcon name="bias" :size="14" tone="soft" />Bias Backup</div>
 <h2 class="tv-title">Haeufige Bias-Rueckfragen</h2>
 <ul class="tv-bullet-list">
@@ -2601,9 +2434,7 @@ transition: fade
 <li>Was muss live bestaetigt werden?</li>
 <li>Wo waere der Bias eindeutig kaputt?</li>
 </ul>
-<div class="tv-note-line">
-      Ein guter Bias-Read beantwortet alle vier Fragen, bevor der Markt oeffnet.
-</div>
+<div class="tv-note-line">Ein guter Bias-Read beantwortet alle vier Fragen, bevor der Markt oeffnet.</div>
   </div>
 </div>
 
@@ -2617,16 +2448,12 @@ CTA/Loop: none.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
-<div class="tv-two-column">
-  <div class="tv-image-frame tv-image-frame-dark">
-<img src="/assets/selected/chart-location-sweep.png" alt="Sweep Backup Chart" />
-<div class="tv-image-caption">Backup-Visual fuer Sweep, Location und Folge-Reaktion.</div>
-  </div>
-
-  <div class="tv-panel tv-panel-lg">
+<div style="display: grid; grid-template-columns: 0.7fr 1.6fr; gap: 0.8rem; height: 100%">
+  <div class="tv-panel tv-panel-lg" style="display: flex; flex-direction: column; justify-content: center">
 <div class="tv-kicker"><DeckIcon name="market" :size="14" tone="soft" />Sweep Backup</div>
 <h2 class="tv-title">Sweep-Fragen im Detail</h2>
 <ul class="tv-bullet-list">
@@ -2634,9 +2461,11 @@ transition: fade
 <li>Kam sofortige Rueckeroberung oder Akzeptanz darueber / darunter?</li>
 <li>Ist das eine Exhaustion-Chance oder ein Fortsetzungszeichen?</li>
 </ul>
-<div class="tv-note-line">
-      Die Folge-Reaktion nach dem Sweep ist das entscheidende Signal &mdash; nicht der Sweep selbst.
-</div>
+<div class="tv-note-line">Die Folge-Reaktion nach dem Sweep ist das entscheidende Signal &mdash; nicht der Sweep selbst.</div>
+  </div>
+  <div class="tv-image-frame tv-image-frame-dark" style="height: 100%; display: flex; flex-direction: column">
+<img src="/assets/selected/chart-location-sweep.png" alt="Sweep Backup Chart" style="flex: 1; object-fit: contain; min-height: 0" />
+<div class="tv-image-caption">Backup-Visual fuer Sweep, Location und Folge-Reaktion.</div>
   </div>
 </div>
 
@@ -2650,16 +2479,16 @@ CTA/Loop: none.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
-<div class="tv-two-column">
-  <div class="tv-image-frame tv-image-frame-dark">
-<img src="/assets/selected/chart-orderflow-bubbles.png" alt="Orderflow Backup Chart" style="max-height: 320px; object-fit: contain" />
+<div style="display: grid; grid-template-columns: 1.7fr 0.65fr; gap: 0.8rem; height: 100%">
+  <div class="tv-image-frame tv-image-frame-dark" style="height: 100%; display: flex; flex-direction: column">
+<img src="/assets/selected/chart-orderflow-bubbles.png" alt="Orderflow Backup Chart" style="flex: 1; object-fit: contain; min-height: 0" />
 <div class="tv-image-caption">Backup fuer operative Rueckfragen zu Teilnahme und Nicht-Bestaetigung.</div>
   </div>
-
-  <div class="tv-panel tv-panel-lg">
+  <div class="tv-panel tv-panel-lg" style="display: flex; flex-direction: column; justify-content: center">
 <div class="tv-kicker"><DeckIcon name="orderflow" :size="14" tone="soft" />Orderflow Backup</div>
 <h2 class="tv-title">Operative Orderflow-Fragen</h2>
 <ul class="tv-bullet-list">
@@ -2667,9 +2496,7 @@ transition: fade
 <li>Wo kommt Initiative durch?</li>
 <li>Wird der Retest gesund oder bricht die Idee sofort?</li>
 </ul>
-<div class="tv-note-line">
-      Orderflow zeigt nicht, was kommen wird &mdash; sondern wer gerade die Kontrolle haelt.
-</div>
+<div class="tv-note-line">Orderflow zeigt nicht, was kommen wird &mdash; sondern wer gerade die Kontrolle haelt.</div>
   </div>
 </div>
 
@@ -2683,51 +2510,23 @@ CTA/Loop: none.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
 <div class="tv-panel tv-panel-lg">
   <div class="tv-kicker"><DeckIcon name="roadmap" :size="14" tone="soft" />Produktvergleich</div>
   <h2 class="tv-title">Wann welches Format typischerweise passt</h2>
-  <table class="tv-outline-table" style="margin-top: 1rem">
-<thead>
-<tr>
-        <th>Format</th>
-        <th>Passt, wenn ...</th>
-        <th>Kern-Ziel</th>
-        <th>Typischer Stand</th>
-</tr>
-</thead>
+  <table class="tv-outline-table" style="margin-top: 1rem; width: 100%">
+<thead><tr><th>Format</th><th>Passt, wenn ...</th><th>Kern-Ziel</th><th>Typischer Stand</th></tr></thead>
 <tbody>
-<tr>
-        <td><strong>Bias Mastery</strong></td>
-        <td>du kein klares Marktmodell hast</td>
-        <td>Orientierung und Struktur</td>
-        <td>Einsteiger bis fruehes Zwischenlevel</td>
-</tr>
-<tr>
-        <td><strong>Orderflow Mastery</strong></td>
-        <td>du Kontext hast, aber Execution nicht konsistent ist</td>
-        <td>Bestaetigung und operative Tiefe</td>
-        <td>Fortgeschrittene mit Luecke in der Umsetzung</td>
-</tr>
-<tr>
-        <td><strong>Mastermind / Excellence</strong></td>
-        <td>du Begleitung und Live-Korrektur brauchst</td>
-        <td>Wiederholung und Umsetzung</td>
-        <td>Fortgeschrittene mit Stabilitaetsproblem</td>
-</tr>
-<tr>
-        <td><strong>Bootcamp Dubai</strong></td>
-        <td>du Intensivpraxis vor Ort suchst</td>
-        <td>Verdichtung und Fokus</td>
-        <td>Erfahrene Trader, die beschleunigen wollen</td>
-</tr>
+<tr><td><strong>Bias Mastery</strong></td><td>du kein klares Marktmodell hast</td><td>Orientierung und Struktur</td><td>Einsteiger bis fruehes Zwischenlevel</td></tr>
+<tr><td><strong>Orderflow Mastery</strong></td><td>du Kontext hast, aber Execution nicht konsistent ist</td><td>Bestaetigung und operative Tiefe</td><td>Fortgeschrittene mit Luecke in der Umsetzung</td></tr>
+<tr><td><strong>Mastermind / Excellence</strong></td><td>du Begleitung und Live-Korrektur brauchst</td><td>Wiederholung und Umsetzung</td><td>Fortgeschrittene mit Stabilitaetsproblem</td></tr>
+<tr><td><strong>Bootcamp Dubai</strong></td><td>du Intensivpraxis vor Ort suchst</td><td>Verdichtung und Fokus</td><td>Erfahrene Trader, die beschleunigen wollen</td></tr>
 </tbody>
   </table>
-  <div class="tv-note-line">
-    Kein Format ersetzt das andere &mdash; jedes loest ein anderes Entwicklungsproblem.
-  </div>
+  <div class="tv-note-line">Kein Format ersetzt das andere &mdash; jedes loest ein anderes Entwicklungsproblem.</div>
 </div>
 
 <!--
@@ -2740,16 +2539,16 @@ CTA/Loop: none.
 
 ---
 layout: default
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
-<div class="tv-two-column">
-  <div class="tv-image-frame">
-<img src="/assets/selected/community-day.avif" alt="Bootcamp Dubai Community Day" />
+<div style="display: grid; grid-template-columns: 1.6fr 0.7fr; gap: 0.8rem; height: 100%">
+  <div class="tv-image-frame" style="height: 100%; display: flex; flex-direction: column">
+<img src="/assets/selected/community-day.avif" alt="Bootcamp Dubai Community Day" style="flex: 1; object-fit: cover; min-height: 0" />
 <div class="tv-image-caption">Bootcamp Dubai &mdash; Community und Intensivpraxis vor Ort.</div>
   </div>
-
-  <div class="tv-panel tv-panel-lg">
+  <div class="tv-panel tv-panel-lg" style="display: flex; flex-direction: column; justify-content: center">
 <div class="tv-kicker"><DeckIcon name="community" :size="14" tone="soft" />Bootcamp Backup</div>
 <h2 class="tv-title">Dubai &mdash; 5 Tage maximale Verdichtung</h2>
 <ul class="tv-bullet-list">
@@ -2773,55 +2572,29 @@ CTA/Loop: none.
 
 ---
 layout: offer
-transition: fade
+transition: slide-left
+class: tv-zone-close
 ---
 
-<div class="tv-two-column" style="align-items: start">
+<div style="display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 1rem; align-items: start; height: 100%">
   <div class="tv-panel tv-panel-lg">
 <div class="tv-kicker"><DeckIcon name="call" :size="14" tone="soft" />Call-Ablauf</div>
 <h2 class="tv-title">Was im Erstgespraech passiert</h2>
-<div class="tv-stage-grid" style="margin-top: 1rem">
-<div class="tv-stage-card">
-        <div class="tv-overlay-badge">1</div>
-        <h4>Status</h4>
-        <p>Wo stehst du wirklich?</p>
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-top: 1rem">
+<div class="tv-stage-card"><div class="tv-overlay-badge">1</div><h4>Status</h4><p>Wo stehst du wirklich?</p></div>
+<div class="tv-stage-card"><div class="tv-overlay-badge">2</div><h4>Luecke</h4><p>Orientierung, Execution oder Stabilitaet?</p></div>
+<div class="tv-stage-card"><div class="tv-overlay-badge">3</div><h4>Routing</h4><p>Welches Format passt zu deinem Stand?</p></div>
+<div class="tv-stage-card"><div class="tv-overlay-badge">4</div><h4>Naechster Schritt</h4><p>Konkreter, realistischer Weg.</p></div>
 </div>
-<div class="tv-stage-card">
-        <div class="tv-overlay-badge">2</div>
-        <h4>Luecke</h4>
-        <p>Orientierung, Execution oder Stabilitaet?</p>
-</div>
-<div class="tv-stage-card">
-        <div class="tv-overlay-badge">3</div>
-        <h4>Routing</h4>
-        <p>Welches Format passt zu deinem Stand?</p>
-</div>
-<div class="tv-stage-card">
-        <div class="tv-overlay-badge">4</div>
-        <h4>Naechster Schritt</h4>
-        <p>Konkreter, realistischer Weg.</p>
-</div>
-</div>
-<div class="tv-note-line">
-      Das Gespraech ist Diagnose und Routing &mdash; kein aggressiver Push.
-</div>
+<div class="tv-note-line">Das Gespraech ist Diagnose und Routing &mdash; kein aggressiver Push.</div>
   </div>
-
-  <div class="tv-dark-band tv-panel-lg">
+  <div class="tv-dark-band tv-panel-lg" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%">
 <div class="tv-kicker"><DeckIcon name="call" :size="14" tone="soft" />Backup CTA</div>
-<h2 class="tv-title">QR scannen oder URL eingeben</h2>
-<p class="tv-subtitle" style="margin-top: 0.6rem">
-      Fallback fuer alle, die den Live-Close verpasst haben oder spaeter handeln moechten.
-</p>
-<div class="tv-image-frame" style="max-width: 14rem; margin: 1rem 0">
-<img src="/assets/selected/qr-erstgespraech.png" alt="QR Code Backup CTA" />
-</div>
-<div class="tv-cta-row">
-<div class="tv-button">traivend.com/kontakt</div>
-</div>
-<div class="tv-note-line">
-      Der Kontaktweg bleibt einfach und sichtbar &mdash; auch nach dem Webinar.
-</div>
+<h2 class="tv-title" style="text-align: center">QR scannen oder URL eingeben</h2>
+<p class="tv-subtitle" style="margin-top: 0.6rem; text-align: center">Fallback fuer alle, die den Live-Close verpasst haben oder spaeter handeln moechten.</p>
+<div class="tv-image-frame" style="max-width: 14rem; margin: 1rem 0"><img src="/assets/selected/qr-erstgespraech.png" alt="QR Code Backup CTA" /></div>
+<div class="tv-cta-row"><div class="tv-button">traivend.com/kontakt</div></div>
+<div class="tv-note-line">Der Kontaktweg bleibt einfach und sichtbar &mdash; auch nach dem Webinar.</div>
   </div>
 </div>
 
