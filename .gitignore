@@ -6,3 +6,4 @@ dist/
 *.log
 exports/
 output/
+.vercel

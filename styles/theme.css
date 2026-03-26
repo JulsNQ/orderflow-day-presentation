@@ -20,34 +20,277 @@
 }
 
 /* ══════════════════════════════════════════════════════════
+   VIEW TRANSITION — Apple Keynote Magic Move style
+   Elements with view-transition-name morph between slides
+   ══════════════════════════════════════════════════════════ */
+
+/* Default slide transition — smooth crossfade with subtle movement */
+::view-transition-old(root) {
+  animation: tv-vt-out 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+::view-transition-new(root) {
+  animation: tv-vt-in 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes tv-vt-out {
+  0% { opacity: 1; transform: scale(1);  }
+  100% { opacity: 0; transform: scale(0.96) translateX(-30px);  }
+}
+@keyframes tv-vt-in {
+  0% { opacity: 0; transform: scale(0.96) translateX(30px);  }
+  100% { opacity: 1; transform: scale(1);  }
+}
+
+/* Named elements morph smoothly between slides */
+::view-transition-old(slide-kicker),
+::view-transition-old(slide-title),
+::view-transition-old(slide-badge) {
+  animation: tv-vt-morph-out 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+::view-transition-new(slide-kicker),
+::view-transition-new(slide-title),
+::view-transition-new(slide-badge) {
+  animation: tv-vt-morph-in 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes tv-vt-morph-out {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes tv-vt-morph-in {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Only first kicker on each slide gets the morph — avoids duplicate names */
+.slidev-layout > div > .tv-kicker:first-of-type,
+.slidev-layout > .tv-kicker:first-of-type,
+.slidev-layout > div > div > .tv-kicker:first-of-type {
+  view-transition-name: slide-kicker;
+}
+
+/* First title on each slide morphs between slides */
+.slidev-layout .tv-title:first-of-type {
+  view-transition-name: slide-title;
+}
+
+/* Footer persists across all slides */
+.tv-footer-brand { view-transition-name: slide-footer; }
+::view-transition-old(slide-footer),
+::view-transition-new(slide-footer) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ══════════════════════════════════════════════════════════
+   21ST.DEV-INSPIRED EFFECTS
+   Spotlight, shimmer, animated borders, tilt cards
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Shimmer Text Effect ── */
+.tv-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    var(--tv-paper) 0%,
+    var(--tv-paper) 35%,
+    var(--tv-mustard) 50%,
+    var(--tv-paper) 65%,
+    var(--tv-paper) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: tv-shimmer-sweep 4s ease-in-out infinite;
+}
+
+@keyframes tv-shimmer-sweep {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* ── Spotlight Card (21st-style mouse glow) ── */
+.tv-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.2rem;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  
+  transition: all 0.4s ease;
+}
+.tv-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(250, 211, 89, 0.08),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.tv-spotlight-card:hover::before {
+  opacity: 1;
+}
+.tv-spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.06),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.tv-spotlight-card:hover::after {
+  opacity: 1;
+}
+
+/* ── Animated Gradient Border (21st rotating border) ── */
+.tv-gradient-border {
+  position: relative;
+  border-radius: 1.2rem;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--border-angle, 0deg),
+    rgba(222, 88, 66, 0.5),
+    rgba(247, 148, 29, 0.3),
+    rgba(250, 211, 89, 0.5),
+    rgba(139, 92, 246, 0.3),
+    rgba(222, 88, 66, 0.5)
+  );
+  animation: tv-border-rotate 4s linear infinite;
+}
+.tv-gradient-border > * {
+  background: var(--tv-night);
+  border-radius: calc(1.2rem - 1px);
+}
+
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes tv-border-rotate {
+  to { --border-angle: 360deg; }
+}
+
+/* ── Glow Pulse (21st-style CTA glow) ── */
+.tv-glow-pulse {
+  position: relative;
+}
+.tv-glow-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--tv-jasper), var(--tv-carrot), var(--tv-mustard));
+  
+  opacity: 0.4;
+  animation: tv-glow-breathe 3s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes tv-glow-breathe {
+  0%, 100% { opacity: 0.3; transform: scale(0.98); }
+  50% { opacity: 0.6; transform: scale(1.02); }
+}
+
+/* ── Animated Number Counter ── */
+.tv-counter {
+  font-family: 'Bank Gothic', 'Transducer', sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--tv-paper), var(--tv-mustard));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: tv-counter-glow 3s ease-in-out infinite;
+}
+
+@keyframes tv-counter-glow {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(250, 211, 89, 0.15)); }
+  50% { filter: drop-shadow(0 0 28px rgba(250, 211, 89, 0.35)); }
+}
+
+/* ── Morphing Blob Background ── */
+.tv-morph-blob {
+  position: absolute;
+  border-radius: 40% 60% 55% 45% / 55% 40% 60% 45%;
+  
+  opacity: 0.12;
+  animation: tv-morph-blob-move 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes tv-morph-blob-move {
+  0%, 100% { border-radius: 40% 60% 55% 45% / 55% 40% 60% 45%; transform: translate(0, 0) scale(1); }
+  25% { border-radius: 55% 45% 40% 60% / 40% 55% 45% 60%; transform: translate(15px, -10px) scale(1.05); }
+  50% { border-radius: 45% 55% 60% 40% / 60% 45% 55% 40%; transform: translate(-10px, 15px) scale(0.95); }
+  75% { border-radius: 60% 40% 45% 55% / 45% 60% 40% 55%; transform: translate(8px, 8px) scale(1.02); }
+}
+
+/* ── Staggered Reveal (Apple-style cascade) ── */
+.tv-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.tv-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.tv-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.tv-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.tv-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.tv-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.tv-stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.tv-stagger > *:nth-child(8) { animation-delay: 0.4s; }
+
+/* ── Apple-style: ALL slide content children cascade in ── */
+.slidev-layout > div > .tv-kicker { animation-delay: 0s; }
+.slidev-layout > div > .tv-title,
+.slidev-layout > div > h2 { animation-delay: 0.08s; }
+.slidev-layout > div > .tv-subtitle,
+.slidev-layout > div > p { animation-delay: 0.14s; }
+.slidev-layout > div > .tv-bullet-list { animation-delay: 0.18s; }
+.slidev-layout > div > .tv-stage-grid,
+.slidev-layout > div > .tv-check-grid,
+.slidev-layout > div > .tv-pillars { animation-delay: 0.12s; }
+.slidev-layout > div > .tv-note-line { animation-delay: 0.3s; }
+.slidev-layout > div > .tv-dark-band { animation-delay: 0.15s; }
+.slidev-layout > div > .tv-contract-rail { animation-delay: 0.22s; }
+.slidev-layout > div > blockquote { animation-delay: 0.2s; }
+
+/* ══════════════════════════════════════════════════════════
    TRAIVEND V4 — DARK / CINEMATIC / ANIMATED PER ZONE
    Each section has its own living background.
    ══════════════════════════════════════════════════════════ */
 
 :root {
-  --tv-night: #0c0b10;
-  --tv-night-soft: #15131a;
-  --tv-night-mid: #1c1922;
+  --tv-night: #0a090e;
+  --tv-night-soft: #12101a;
+  --tv-night-mid: #1a1724;
   --tv-paper: #f8efe2;
   --tv-paper-strong: #fff8ef;
   --tv-text: #f8efe2;
-  --tv-text-soft: rgba(248, 239, 226, 0.75);
+  --tv-text-soft: rgba(248, 239, 226, 0.78);
   --tv-text-dim: rgba(248, 239, 226, 0.48);
-  --tv-jasper: #de5842;
+  --tv-jasper: #e05540;
   --tv-carrot: #f7941d;
   --tv-mustard: #fad359;
   --tv-long: #15803d;
   --tv-short: #b91c1c;
-  --tv-border: rgba(255, 255, 255, 0.07);
-  --tv-border-strong: rgba(255, 255, 255, 0.14);
-  --tv-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
-  --tv-shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.2);
+  --tv-border: rgba(255, 255, 255, 0.08);
+  --tv-border-strong: rgba(255, 255, 255, 0.16);
+  --tv-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  --tv-shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.3);
   --tv-gap: 0.9rem;
   --tv-panel: rgba(255, 255, 255, 0.04);
   --tv-panel-strong: rgba(255, 255, 255, 0.06);
-  /* Zone accent (overridden per zone) */
-  --tv-zone-a: rgba(222, 88, 66, 0.12);
-  --tv-zone-b: rgba(247, 148, 29, 0.08);
+  /* Unified warm orange aurora — visible glow */
+  --tv-zone-a: rgba(247, 148, 29, 0.14);
+  --tv-zone-b: rgba(222, 88, 66, 0.09);
   --tv-zone-c: rgba(250, 211, 89, 0.06);
 }
 
@@ -60,6 +303,7 @@ html, body, #slidev, .slidev-layout {
   color: var(--tv-text);
   font-family: 'Transducer', 'Inter', ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 .slidev-layout {
@@ -69,6 +313,80 @@ html, body, #slidev, .slidev-layout {
   isolation: isolate;
 }
 
+/* Slide 1 hero: kill all padding so image fills entire canvas */
+.slidev-layout:has(.tv-cinema-hero) {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+.slidev-layout.cover {
+  padding: 0 !important;
+}
+.slidev-layout.cover > div {
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ── Every slide element animates in on slide enter ── */
+/* Direct children of every slide get a staggered fade+rise */
+.slidev-layout > * {
+  animation: tv-slide-element-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.slidev-layout > *:nth-child(1) { animation-delay: 0.04s; }
+.slidev-layout > *:nth-child(2) { animation-delay: 0.1s; }
+.slidev-layout > *:nth-child(3) { animation-delay: 0.16s; }
+.slidev-layout > *:nth-child(4) { animation-delay: 0.22s; }
+.slidev-layout > *:nth-child(5) { animation-delay: 0.28s; }
+
+@keyframes tv-slide-element-in {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Nested elements (inside the main container div) also stagger */
+.slidev-layout > div > * {
+  animation: tv-nested-element-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.slidev-layout > div > *:nth-child(1) { animation-delay: 0.06s; }
+.slidev-layout > div > *:nth-child(2) { animation-delay: 0.12s; }
+.slidev-layout > div > *:nth-child(3) { animation-delay: 0.18s; }
+.slidev-layout > div > *:nth-child(4) { animation-delay: 0.24s; }
+.slidev-layout > div > *:nth-child(5) { animation-delay: 0.3s; }
+.slidev-layout > div > *:nth-child(6) { animation-delay: 0.36s; }
+.slidev-layout > div > *:nth-child(7) { animation-delay: 0.42s; }
+
+@keyframes tv-nested-element-in {
+  0% { opacity: 0; transform: translateY(14px) rotateX(3deg); }
+  100% { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+
+/* Grid children get extra stagger for card-like layouts */
+.slidev-layout [style*="grid"] > * {
+  animation: tv-grid-child-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.slidev-layout [style*="grid"] > *:nth-child(1) { animation-delay: 0.08s; }
+.slidev-layout [style*="grid"] > *:nth-child(2) { animation-delay: 0.14s; }
+.slidev-layout [style*="grid"] > *:nth-child(3) { animation-delay: 0.2s; }
+.slidev-layout [style*="grid"] > *:nth-child(4) { animation-delay: 0.26s; }
+.slidev-layout [style*="grid"] > *:nth-child(5) { animation-delay: 0.32s; }
+.slidev-layout [style*="grid"] > *:nth-child(6) { animation-delay: 0.38s; }
+
+@keyframes tv-grid-child-in {
+  0% { opacity: 0; transform: translateY(18px) rotateX(5deg) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+}
+
+/* Images always fade in with slight zoom */
+.slidev-layout img {
+  animation: tv-img-reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+@keyframes tv-img-reveal {
+  0% { opacity: 0; transform: scale(0.96);  }
+  100% { opacity: 1; transform: scale(1);  }
+}
+
+/* Film grain removed — was causing blurriness */
+
 /* ══════════════════════════════════════════════
    ANIMATED BACKGROUNDS — 3 layers per slide
    Layer 1: Large aurora blobs (unique per zone)
@@ -76,167 +394,74 @@ html, body, #slidev, .slidev-layout {
    Layer 3: Grid overlay
    ══════════════════════════════════════════════ */
 
-/* Layer 1: Aurora — default */
+/* Layer 1: Aurora — default — richer, deeper, more cinematic */
 .slidev-layout::before {
   content: '';
   position: absolute;
-  inset: -30%;
+  inset: -40%;
   z-index: -3;
   background:
-    radial-gradient(ellipse 60% 50% at 20% 25%, var(--tv-zone-a), transparent),
-    radial-gradient(ellipse 50% 45% at 75% 15%, var(--tv-zone-b), transparent),
-    radial-gradient(ellipse 45% 40% at 50% 80%, var(--tv-zone-c), transparent);
-  filter: blur(60px);
+    radial-gradient(ellipse 65% 55% at 18% 22%, var(--tv-zone-a), transparent),
+    radial-gradient(ellipse 55% 50% at 78% 12%, var(--tv-zone-b), transparent),
+    radial-gradient(ellipse 50% 45% at 50% 82%, var(--tv-zone-c), transparent),
+    radial-gradient(ellipse 40% 35% at 65% 55%, rgba(139, 92, 246, 0.04), transparent);
+  filter: blur(70px);
   animation: tv-aurora 18s ease-in-out infinite alternate;
 }
 
-/* Layer 2: Floating particles */
+/* Layer 2: Floating particles — more varied, slight glow */
 .slidev-layout::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -2;
   background-image:
-    radial-gradient(circle 2.5px at 10% 15%, rgba(255, 255, 255, 0.06), transparent 3px),
-    radial-gradient(circle 1.5px at 80% 20%, rgba(255, 255, 255, 0.05), transparent 2px),
-    radial-gradient(circle 2px at 40% 78%, rgba(255, 255, 255, 0.04), transparent 2.5px),
-    radial-gradient(circle 1px at 90% 65%, rgba(255, 255, 255, 0.04), transparent 1.5px),
-    radial-gradient(circle 3px at 25% 55%, rgba(255, 255, 255, 0.03), transparent 3.5px),
-    radial-gradient(circle 1.5px at 60% 40%, rgba(255, 255, 255, 0.05), transparent 2px),
-    radial-gradient(circle 2px at 70% 90%, rgba(255, 255, 255, 0.03), transparent 2.5px),
-    radial-gradient(circle 1px at 15% 85%, rgba(255, 255, 255, 0.04), transparent 1.5px);
+    radial-gradient(circle 3px at 10% 15%, rgba(255, 255, 255, 0.07), transparent 4px),
+    radial-gradient(circle 1.5px at 80% 20%, rgba(255, 255, 255, 0.06), transparent 2px),
+    radial-gradient(circle 2.5px at 40% 78%, rgba(255, 255, 255, 0.05), transparent 3px),
+    radial-gradient(circle 1px at 90% 65%, rgba(255, 255, 255, 0.05), transparent 1.5px),
+    radial-gradient(circle 3.5px at 25% 55%, rgba(250, 211, 89, 0.04), transparent 4px),
+    radial-gradient(circle 2px at 60% 40%, rgba(255, 255, 255, 0.06), transparent 2.5px),
+    radial-gradient(circle 2px at 70% 90%, rgba(222, 88, 66, 0.03), transparent 3px),
+    radial-gradient(circle 1.5px at 15% 85%, rgba(255, 255, 255, 0.05), transparent 2px),
+    radial-gradient(circle 1px at 45% 12%, rgba(247, 148, 29, 0.04), transparent 1.5px),
+    radial-gradient(circle 2px at 88% 45%, rgba(255, 255, 255, 0.04), transparent 2.5px);
   animation: tv-drift-particles 22s ease-in-out infinite alternate;
 }
 
 /* ══════════════════════════════════════════════
-   ZONE-SPECIFIC BACKGROUNDS
-   Each zone has unique aurora colors & animation
+   UNIFIED BACKGROUND — subtle warm orange glow
+   Same on every slide, no zone-specific changes
    ══════════════════════════════════════════════ */
 
-/* HOOK — warm ember/coral */
-.tv-zone-hook {
-  --tv-zone-a: rgba(222, 88, 66, 0.16);
-  --tv-zone-b: rgba(247, 148, 29, 0.1);
+/* All zones use the same warm orange glow — more visible */
+.tv-zone-hook, .tv-zone-bias, .tv-zone-character,
+.tv-zone-pa, .tv-zone-orderflow, .tv-zone-reset,
+.tv-zone-close {
+  --tv-zone-a: rgba(247, 148, 29, 0.14);
+  --tv-zone-b: rgba(222, 88, 66, 0.09);
   --tv-zone-c: rgba(250, 211, 89, 0.06);
 }
 
-.tv-zone-hook .slidev-layout::before {
-  animation: tv-aurora-hook 16s ease-in-out infinite alternate;
-}
-
-/* BIAS — cool indigo/blue */
-.tv-zone-bias {
-  --tv-zone-a: rgba(99, 102, 241, 0.14);
-  --tv-zone-b: rgba(139, 92, 246, 0.08);
-  --tv-zone-c: rgba(222, 88, 66, 0.05);
-}
-
-.tv-zone-bias .slidev-layout::before {
-  animation: tv-aurora-bias 20s ease-in-out infinite alternate;
-}
-
-/* CHARACTER — emerald/teal */
-.tv-zone-character {
-  --tv-zone-a: rgba(16, 185, 129, 0.12);
-  --tv-zone-b: rgba(6, 182, 212, 0.08);
-  --tv-zone-c: rgba(250, 211, 89, 0.05);
-}
-
-.tv-zone-character .slidev-layout::before {
-  animation: tv-aurora-character 18s ease-in-out infinite alternate;
-}
-
-/* PRICE ACTION — amber/rust */
-.tv-zone-pa {
-  --tv-zone-a: rgba(247, 148, 29, 0.14);
-  --tv-zone-b: rgba(222, 88, 66, 0.1);
-  --tv-zone-c: rgba(250, 211, 89, 0.08);
-}
-
-.tv-zone-pa .slidev-layout::before {
-  animation: tv-aurora-pa 15s ease-in-out infinite alternate;
-}
-
-/* ORDERFLOW — magenta/purple */
-.tv-zone-orderflow {
-  --tv-zone-a: rgba(168, 85, 247, 0.14);
-  --tv-zone-b: rgba(236, 72, 153, 0.08);
-  --tv-zone-c: rgba(139, 92, 246, 0.06);
-}
-
-.tv-zone-orderflow .slidev-layout::before {
-  animation: tv-aurora-orderflow 17s ease-in-out infinite alternate;
-}
-
-/* RESET — void/minimal */
-.tv-zone-reset {
-  --tv-zone-a: rgba(255, 255, 255, 0.02);
-  --tv-zone-b: rgba(255, 255, 255, 0.01);
-  --tv-zone-c: rgba(255, 255, 255, 0.01);
-}
-
-.tv-zone-reset .slidev-layout::before {
-  animation: tv-aurora 30s ease-in-out infinite alternate;
-}
-
-.tv-zone-reset .slidev-layout::after {
-  opacity: 0.3;
-}
-
-/* CLOSE — gold/premium */
-.tv-zone-close {
-  --tv-zone-a: rgba(250, 211, 89, 0.14);
-  --tv-zone-b: rgba(247, 148, 29, 0.1);
-  --tv-zone-c: rgba(222, 88, 66, 0.08);
-}
-
+/* Override ALL zone-specific aurora animations to use the same one */
+.tv-zone-hook .slidev-layout::before,
+.tv-zone-bias .slidev-layout::before,
+.tv-zone-character .slidev-layout::before,
+.tv-zone-pa .slidev-layout::before,
+.tv-zone-orderflow .slidev-layout::before,
+.tv-zone-reset .slidev-layout::before,
 .tv-zone-close .slidev-layout::before {
-  animation: tv-aurora-close 14s ease-in-out infinite alternate;
+  animation: tv-aurora 18s ease-in-out infinite alternate;
 }
 
 /* ══════════════════════════════════════════════
-   ZONE AURORA KEYFRAMES — unique movement per zone
+   UNIFIED AURORA KEYFRAME — same warm glow everywhere
    ══════════════════════════════════════════════ */
 
 @keyframes tv-aurora {
-  0% { transform: translate3d(-3%, -1%, 0) scale(1) rotate(0deg); }
-  100% { transform: translate3d(4%, 2%, 0) scale(1.15) rotate(2deg); }
-}
-
-@keyframes tv-aurora-hook {
-  0% { transform: translate3d(-2%, 1%, 0) scale(1) rotate(-1deg); }
-  50% { transform: translate3d(3%, -2%, 0) scale(1.1) rotate(1deg); }
-  100% { transform: translate3d(-1%, 3%, 0) scale(1.18) rotate(3deg); }
-}
-
-@keyframes tv-aurora-bias {
-  0% { transform: translate3d(2%, -2%, 0) scale(1.05) rotate(0deg); }
-  50% { transform: translate3d(-4%, 1%, 0) scale(1) rotate(-2deg); }
-  100% { transform: translate3d(1%, -3%, 0) scale(1.12) rotate(1deg); }
-}
-
-@keyframes tv-aurora-character {
-  0% { transform: translate3d(-1%, -3%, 0) scale(1) rotate(1deg); }
-  50% { transform: translate3d(2%, 2%, 0) scale(1.08) rotate(-1deg); }
-  100% { transform: translate3d(-3%, 1%, 0) scale(1.14) rotate(2deg); }
-}
-
-@keyframes tv-aurora-pa {
-  0% { transform: translate3d(3%, 0, 0) scale(1.05) rotate(-1deg); }
-  50% { transform: translate3d(-2%, -3%, 0) scale(1) rotate(2deg); }
-  100% { transform: translate3d(1%, 2%, 0) scale(1.2) rotate(0deg); }
-}
-
-@keyframes tv-aurora-orderflow {
-  0% { transform: translate3d(-3%, 2%, 0) scale(1) rotate(2deg); }
-  50% { transform: translate3d(4%, -1%, 0) scale(1.12) rotate(-1deg); }
-  100% { transform: translate3d(-1%, -2%, 0) scale(1.08) rotate(3deg); }
-}
-
-@keyframes tv-aurora-close {
-  0% { transform: translate3d(0, -2%, 0) scale(1.05) rotate(0deg); }
-  50% { transform: translate3d(-3%, 3%, 0) scale(1) rotate(-2deg); }
-  100% { transform: translate3d(2%, 0, 0) scale(1.22) rotate(1deg); }
+  0% { transform: translate3d(-2%, -1%, 0) scale(1) rotate(0deg); }
+  50% { transform: translate3d(3%, 1%, 0) scale(1.08) rotate(1deg); }
+  100% { transform: translate3d(-1%, 2%, 0) scale(1.12) rotate(2deg); }
 }
 
 @keyframes tv-drift-particles {
@@ -285,29 +510,37 @@ html, body, #slidev, .slidev-layout {
 
 .tv-kicker {
   display: inline-flex; align-items: center; gap: 0.48rem;
-  margin-bottom: 0.55rem; padding: 0.24rem 0.56rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 0.55rem; padding: 0.26rem 0.62rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
   background: rgba(255, 248, 235, 0.06);
   color: var(--tv-paper-strong);
   font-size: 0.6rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-  backdrop-filter: blur(10px);
+  
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   animation: tv-fade-in 0.6s ease both;
 }
 
 .tv-kicker::before {
-  content: ''; width: 0.46rem; height: 0.46rem; border-radius: 999px;
+  content: ''; width: 0.5rem; height: 0.5rem; border-radius: 999px;
   background: linear-gradient(135deg, var(--tv-jasper), var(--tv-mustard));
+  box-shadow: 0 0 8px rgba(247, 148, 29, 0.5);
   animation: tv-breathe 2.4s ease-in-out infinite;
 }
 
 .tv-title {
   max-width: 15em; font-size: 2.2rem;
+  background: linear-gradient(135deg, var(--tv-paper) 0%, rgba(248, 239, 226, 0.88) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
   animation: tv-title-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .tv-title-xl {
   max-width: 13em; font-size: 2.46rem;
+  background: linear-gradient(135deg, var(--tv-paper) 0%, rgba(250, 211, 89, 0.9) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
   animation: tv-title-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -348,22 +581,22 @@ html, body, #slidev, .slidev-layout {
 
 .tv-panel {
   position: relative; display: flex; flex-direction: column;
-  overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1.4rem;
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(20px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   animation: tv-panel-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Animated glow border on panels */
+/* Animated glow border on panels — richer */
 .tv-panel::before {
   content: ''; position: absolute; inset: -1px;
   border-radius: 1.4rem;
-  background: linear-gradient(135deg, rgba(222, 88, 66, 0.15), transparent 40%, rgba(247, 148, 29, 0.1), transparent 70%);
+  background: conic-gradient(from 0deg, rgba(222, 88, 66, 0.18), transparent 25%, rgba(247, 148, 29, 0.12), transparent 50%, rgba(250, 211, 89, 0.1), transparent 75%, rgba(222, 88, 66, 0.18));
   z-index: -1;
-  animation: tv-glow-rotate 12s linear infinite;
-  opacity: 0.4;
+  animation: tv-glow-rotate 10s linear infinite;
+  opacity: 0.5;
 }
 
 .tv-chip-card::before, .tv-stage-card::before,
@@ -417,11 +650,11 @@ html, body, #slidev, .slidev-layout {
 .tv-problem-card, .tv-bonus-card, .tv-flow-step,
 .tv-signal-card, .tv-faq-card {
   position: relative; overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   animation: tv-card-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -432,25 +665,43 @@ html, body, #slidev, .slidev-layout {
 .tv-contract-card:hover, .tv-filter-tile:hover, .tv-proof-support-card:hover,
 .tv-step-tile:hover, .tv-problem-card:hover, .tv-bonus-card:hover,
 .tv-flow-step:hover, .tv-signal-card:hover, .tv-faq-card:hover {
-  transform: translateY(-4px) scale(1.01);
-  border-color: rgba(222, 88, 66, 0.2);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(222, 88, 66, 0.08);
-  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-5px) scale(1.015);
+  border-color: rgba(222, 88, 66, 0.25);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(222, 88, 66, 0.1), 0 0 30px rgba(222, 88, 66, 0.06);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
 }
 
-/* Bottom glow accent */
+/* Spotlight glow on cards (21st-style) — follows mouse */
+.tv-chip-card::before, .tv-stage-card::before,
+.tv-check-card::before, .tv-pillar::before,
+.tv-route-card::before, .tv-proof-support-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(
+    350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(250, 211, 89, 0.06),
+    transparent 40%
+  );
+  opacity: 0; transition: opacity 0.35s ease; pointer-events: none; border-radius: inherit; z-index: 1;
+}
+.tv-chip-card:hover::before, .tv-stage-card:hover::before,
+.tv-check-card:hover::before, .tv-pillar:hover::before,
+.tv-route-card:hover::before, .tv-proof-support-card:hover::before {
+  opacity: 1;
+}
+
+/* Bottom glow accent — always visible, intensifies on hover */
 .tv-route-card::after, .tv-chip-card::after,
 .tv-stage-card::after, .tv-check-card::after,
 .tv-pillar::after, .tv-flow-step::after,
 .tv-signal-card::before {
   content: ''; position: absolute; inset: auto 0 0 0; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--tv-jasper), var(--tv-mustard), transparent);
-  opacity: 0; transition: opacity 0.4s ease;
+  background: linear-gradient(90deg, transparent 5%, var(--tv-jasper), var(--tv-carrot), var(--tv-mustard), transparent 95%);
+  opacity: 0.2; transition: opacity 0.4s ease, height 0.4s ease;
 }
 
 .tv-chip-card:hover::after, .tv-stage-card:hover::after, .tv-check-card:hover::after,
 .tv-pillar:hover::after, .tv-route-card:hover::after, .tv-flow-step:hover::after {
-  opacity: 0.6;
+  opacity: 0.8; height: 3px;
 }
 
 /* Stagger animations */
@@ -509,8 +760,9 @@ html, body, #slidev, .slidev-layout {
 .tv-bullet-list li::marker { content: ''; }
 .tv-bullet-list li::before {
   content: ''; position: absolute; left: 0; top: 0.52rem;
-  width: 6px; height: 6px; border-radius: 999px;
+  width: 7px; height: 7px; border-radius: 999px;
   background: linear-gradient(135deg, var(--tv-jasper), var(--tv-mustard));
+  box-shadow: 0 0 8px rgba(247, 148, 29, 0.35);
   animation: tv-breathe 2.4s ease-in-out infinite;
 }
 
@@ -553,7 +805,7 @@ html, body, #slidev, .slidev-layout {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
   color: var(--tv-paper); font-size: 0.66rem;
-  backdrop-filter: blur(8px);
+  
   animation: tv-pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   transition: all 0.3s ease;
 }
@@ -562,18 +814,37 @@ html, body, #slidev, .slidev-layout {
 .tv-cta-row { display: flex; flex-wrap: wrap; gap: 0.78rem; margin-top: 1.2rem; }
 
 .tv-button {
+  position: relative;
   display: inline-flex; align-items: center; justify-content: center;
-  gap: 0.5rem; min-width: 12rem; padding: 0.78rem 1.15rem;
+  gap: 0.5rem; min-width: 12rem; padding: 0.82rem 1.25rem;
   border: 0; border-radius: 999px;
-  background: linear-gradient(135deg, var(--tv-jasper), var(--tv-carrot));
-  color: #fff; font-weight: 700;
-  box-shadow: 0 14px 28px rgba(222, 88, 66, 0.22);
-  animation: tv-pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+  background: linear-gradient(135deg, var(--tv-jasper), var(--tv-carrot), var(--tv-mustard));
+  background-size: 200% 100%;
+  color: #fff; font-weight: 700; letter-spacing: 0.02em;
+  box-shadow: 0 14px 32px rgba(222, 88, 66, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  animation: tv-3d-card-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both, tv-btn-shimmer 4s ease-in-out infinite;
   transition: all 0.3s ease;
+  z-index: 1;
+}
+/* 21st-style glow halo behind button */
+.tv-button::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--tv-jasper), var(--tv-carrot), var(--tv-mustard));
+  filter: blur(18px);
+  opacity: 0.4;
+  z-index: -1;
+  animation: tv-glow-breathe 3s ease-in-out infinite;
+  transition: opacity 0.3s ease;
 }
 .tv-button:hover {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 20px 40px rgba(222, 88, 66, 0.32);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 22px 48px rgba(222, 88, 66, 0.38), 0 0 60px rgba(247, 148, 29, 0.15);
+}
+.tv-button:hover::before {
+  opacity: 0.7;
 }
 
 .tv-button-muted {
@@ -584,10 +855,13 @@ html, body, #slidev, .slidev-layout {
 
 .tv-overlay-badge {
   display: inline-flex; align-items: center;
-  padding: 0.28rem 0.58rem; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  padding: 0.3rem 0.64rem; border-radius: 999px;
+  background: linear-gradient(135deg, rgba(250, 211, 89, 0.1), rgba(247, 148, 29, 0.06));
+  border: 1px solid rgba(250, 211, 89, 0.12);
   color: var(--tv-mustard);
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  
+  box-shadow: 0 2px 10px rgba(250, 211, 89, 0.08);
   animation: tv-fade-in 0.5s ease 0.2s both;
 }
 
@@ -596,26 +870,59 @@ html, body, #slidev, .slidev-layout {
 }
 .tv-section-band .tv-title { max-width: 10.4em; }
 
+/* Section layout — chapter transition slides get special treatment */
+.tv-layout-section {
+  display: flex; align-items: center; justify-content: center;
+}
+.tv-layout-section .tv-title-xl {
+  font-size: 3.6rem;
+  background: linear-gradient(
+    110deg,
+    var(--tv-paper) 0%, var(--tv-paper) 30%,
+    var(--tv-mustard) 45%, var(--tv-carrot) 55%,
+    var(--tv-paper) 70%, var(--tv-paper) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 6px 28px rgba(250, 211, 89, 0.2));
+  animation: tv-3d-title-enter 1s cubic-bezier(0.16, 1, 0.3, 1) both, tv-shimmer-sweep 4s ease-in-out 1s infinite;
+}
+.tv-layout-section .tv-subtitle {
+  font-size: 1.1rem;
+  color: rgba(253, 247, 239, 0.82);
+}
+
 /* ══════════════════════════════════════════════
    IMAGE FRAME
    ══════════════════════════════════════════════ */
 
 .tv-image-frame {
   position: relative; overflow: hidden;
-  border: 1px solid var(--tv-border);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1.25rem;
-  background: rgba(15, 13, 20, 0.6);
-  box-shadow: var(--tv-shadow-soft);
+  background: rgba(12, 10, 18, 0.7);
+  box-shadow: var(--tv-shadow-soft), 0 0 0 1px rgba(0, 0, 0, 0.3);
   animation: tv-image-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  transition: box-shadow 0.5s ease, border-color 0.5s ease;
+}
+.tv-image-frame:hover {
+  border-color: rgba(247, 148, 29, 0.15);
+  box-shadow: var(--tv-shadow), 0 0 40px rgba(247, 148, 29, 0.06);
 }
 .tv-image-frame img {
   display: block; width: 100%; height: auto; min-height: 200px;
   object-fit: contain; border-radius: 0.75rem;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
 }
-.tv-image-frame:hover img { transform: scale(1.03); }
+.tv-image-frame:hover img { transform: scale(1.02); filter: brightness(1.05) contrast(1.02); }
 
 .tv-image-frame-dark { background: var(--tv-night-soft); border-color: rgba(255, 255, 255, 0.06); }
+
+/* Ensure standalone images in grid cells are fully visible — except cinema bg */
+.slidev-layout img[src*="/assets/selected/"]:not(.tv-cinema-bg) {
+  object-fit: contain;
+  background: rgba(12, 11, 16, 0.5);
+}
 .tv-image-caption {
   padding: 0.7rem 0.94rem 0.88rem;
   border-top: 1px solid var(--tv-border);
@@ -643,40 +950,44 @@ html, body, #slidev, .slidev-layout {
 .tv-card-stack { display: grid; gap: 0.84rem; }
 
 .tv-quote {
-  margin: 0; padding: 1.05rem 1.12rem;
-  border-left: 3px solid var(--tv-jasper);
+  margin: 0; padding: 1.1rem 1.2rem;
+  border-left: 3px solid transparent;
+  border-image: linear-gradient(180deg, var(--tv-jasper), var(--tv-carrot)) 1;
   border-radius: 0 1rem 1rem 0;
-  background: rgba(222, 88, 66, 0.04);
+  background: linear-gradient(135deg, rgba(222, 88, 66, 0.06), rgba(247, 148, 29, 0.03));
   color: var(--tv-text-soft);
+  font-style: italic;
   animation: tv-slide-left 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
-.tv-quote strong { display: block; margin-top: 0.6rem; }
+.tv-quote strong { display: block; margin-top: 0.6rem; font-style: normal; }
 
 .tv-divider {
   width: 100%; height: 1px; margin: 1rem 0;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
 }
 
-/* DARK BAND */
+/* DARK BAND — premium cinematic depth */
 .tv-dark-band {
   position: relative; display: flex; flex-direction: column;
-  overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.04);
+  overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 1.5rem;
   background:
-    radial-gradient(circle at 18% 18%, rgba(222, 88, 66, 0.08), transparent 28%),
-    radial-gradient(circle at 84% 0%, rgba(247, 148, 29, 0.05), transparent 24%),
-    rgba(12, 11, 16, 0.85);
-  box-shadow: var(--tv-shadow);
+    radial-gradient(circle at 15% 15%, rgba(222, 88, 66, 0.1), transparent 30%),
+    radial-gradient(circle at 85% 0%, rgba(247, 148, 29, 0.06), transparent 26%),
+    radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.04), transparent 30%),
+    rgba(10, 9, 14, 0.9);
+  box-shadow: var(--tv-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.04);
   animation: tv-dark-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
-/* Living aurora inside dark bands */
+/* Living aurora inside dark bands — intensified */
 .tv-dark-band::before {
-  content: ''; position: absolute; inset: -25%;
+  content: ''; position: absolute; inset: -30%;
   background:
-    radial-gradient(ellipse at 18% 20%, rgba(222, 88, 66, 0.06), transparent 35%),
-    radial-gradient(ellipse at 82% 10%, rgba(139, 92, 246, 0.04), transparent 30%);
-  filter: blur(40px);
-  animation: tv-aurora 20s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 15% 18%, rgba(222, 88, 66, 0.08), transparent 35%),
+    radial-gradient(ellipse at 85% 8%, rgba(139, 92, 246, 0.06), transparent 30%),
+    radial-gradient(ellipse at 50% 85%, rgba(250, 211, 89, 0.04), transparent 30%);
+  filter: blur(50px);
+  animation: tv-aurora 18s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
@@ -697,12 +1008,12 @@ html, body, #slidev, .slidev-layout {
 
 .tv-footer-brand {
   display: flex; align-items: center; gap: 0.38rem;
-  padding: 0.24rem 0.42rem;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.24rem 0.48rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
-  background: rgba(14, 12, 18, 0.7);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(12px);
+  background: rgba(10, 9, 14, 0.8);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 20px rgba(247, 148, 29, 0.04);
+  
 }
 .tv-footer-brand img { width: 1.72rem; height: auto; }
 .tv-footer-brand span { color: var(--tv-text-dim); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -797,14 +1108,14 @@ html, body, #slidev, .slidev-layout {
 
 .tv-bias-stack { display: grid; gap: 0.75rem; position: relative; }
 .tv-bias-stack::before {
-  content: ''; position: absolute; left: 1.12rem; top: 1.9rem; bottom: 1.9rem;
+  content: ''; position: absolute; left: 0.71rem; top: 1.36rem; bottom: 1.36rem;
   width: 2px; background: linear-gradient(180deg, var(--tv-mustard), rgba(255, 255, 255, 0.06));
   animation: tv-line-grow 1.2s ease 0.3s both;
 }
 .tv-bias-step {
   position: relative; margin-left: 2.25rem; padding: 0.95rem 1rem;
   border: 1px solid var(--tv-border); border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.03); 
   animation: tv-slide-left 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   transition: all 0.3s ease;
 }
@@ -823,7 +1134,7 @@ html, body, #slidev, .slidev-layout {
 .tv-hero-metric {
   display: grid; gap: 0.28rem; padding: 0.6rem 0.72rem;
   border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.04); 
   animation: tv-card-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .tv-hero-metric strong { font-family: 'Bank Gothic', 'Transducer', sans-serif; font-size: 0.92rem; }
@@ -839,21 +1150,29 @@ html, body, #slidev, .slidev-layout {
 .tv-hero-screen::after {
   content: ''; position: absolute; inset: auto 8% -10% 8%; height: 18%;
   background: radial-gradient(circle, rgba(247, 148, 29, 0.18), transparent 70%);
-  filter: blur(18px); z-index: 0;
+   z-index: 0;
 }
 .tv-hero-screen .tv-image-frame { position: relative; z-index: 1; }
 
 .tv-qr-ring {
   position: relative; padding: 0.45rem; border-radius: 1.2rem;
-  background: radial-gradient(circle at 30% 30%, rgba(250, 211, 89, 0.15), transparent 35%), linear-gradient(135deg, rgba(247, 148, 29, 0.18), rgba(222, 88, 66, 0.12));
-  animation: tv-breathe 2.4s ease-in-out infinite;
+  background: conic-gradient(
+    from var(--border-angle, 0deg),
+    rgba(222, 88, 66, 0.4),
+    rgba(247, 148, 29, 0.25),
+    rgba(250, 211, 89, 0.4),
+    rgba(139, 92, 246, 0.2),
+    rgba(222, 88, 66, 0.4)
+  );
+  animation: tv-border-rotate 4s linear infinite;
 }
-.tv-qr-ring::before { content: ''; position: absolute; inset: -0.3rem; border: 1px solid rgba(250, 211, 89, 0.15); border-radius: 1.35rem; }
+.tv-qr-ring > * { background: var(--tv-night); border-radius: calc(1.2rem - 0.45rem); }
+.tv-qr-ring::before { content: ''; position: absolute; inset: -0.4rem; border-radius: 1.45rem; background: inherit; filter: blur(12px); opacity: 0.4; z-index: -1; animation: tv-glow-breathe 3s ease-in-out infinite; }
 
 .tv-review-board, .tv-score-board {
   position: relative; overflow: hidden; padding: 1.05rem 1.1rem;
   border: 1px solid var(--tv-border); border-radius: 1.35rem;
-  background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.03); 
   animation: tv-panel-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .tv-review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
@@ -944,15 +1263,42 @@ html, body, #slidev, .slidev-layout {
 .tv-proof-hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 0.9rem; margin-top: 1rem; }
 .tv-proof-hero {
   position: relative; overflow: hidden; padding: 1.2rem 1.22rem;
-  border: 1px solid rgba(250, 211, 89, 0.12); border-radius: 1.2rem;
-  background: radial-gradient(circle at 12% 16%, rgba(250, 211, 89, 0.12), transparent 30%),
-    radial-gradient(circle at 90% 0%, rgba(247, 148, 29, 0.12), transparent 24%),
+  border: 1px solid rgba(250, 211, 89, 0.15); border-radius: 1.2rem;
+  background: radial-gradient(circle at 12% 16%, rgba(250, 211, 89, 0.14), transparent 30%),
+    radial-gradient(circle at 90% 0%, rgba(247, 148, 29, 0.14), transparent 24%),
     rgba(255, 255, 255, 0.03);
-  animation: tv-panel-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: tv-3d-panel-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* Spotlight hover effect on proof hero */
+.tv-proof-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    500px circle at var(--mouse-x, 30%) var(--mouse-y, 30%),
+    rgba(250, 211, 89, 0.1),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.tv-proof-hero:hover::after {
+  opacity: 1;
 }
 .tv-proof-number {
   margin-top: 0.72rem; font-family: 'Bank Gothic', 'Transducer', 'Inter', sans-serif;
-  font-size: 2.28rem; line-height: 0.95; color: var(--tv-paper);
+  font-size: 2.28rem; line-height: 0.95;
+  background: linear-gradient(
+    110deg,
+    var(--tv-paper) 0%, var(--tv-paper) 30%,
+    var(--tv-mustard) 45%,
+    var(--tv-carrot) 55%,
+    var(--tv-paper) 70%, var(--tv-paper) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: tv-shimmer-sweep 4s ease-in-out infinite, tv-number-glow 3s ease-in-out infinite;
 }
 .tv-proof-number small { display: block; margin-top: 0.4rem; font-size: 0.86rem; color: rgba(253, 247, 239, 0.68); }
 
@@ -1019,9 +1365,9 @@ html, body, #slidev, .slidev-layout {
    CINEMA HERO
    ══════════════════════════════════════════════ */
 
-.tv-cinema-hero { position: relative; min-height: calc(100vh - 2rem); display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 1.5rem; box-shadow: var(--tv-shadow); }
-.tv-cinema-bg { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; animation: tv-cinema-drift 20s ease-in-out infinite alternate; }
-.tv-cinema-shade { position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(250, 211, 89, 0.12), transparent 50%), linear-gradient(180deg, rgba(7, 6, 11, 0.4) 0%, rgba(10, 9, 14, 0.65) 40%, rgba(8, 7, 11, 0.88) 100%); }
+.tv-cinema-hero { position: relative; width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; background: #000; }
+.tv-cinema-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover !important; background: none !important; }
+.tv-cinema-shade { position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at center, rgba(250, 211, 89, 0.1), transparent 50%), linear-gradient(180deg, rgba(7, 6, 11, 0.3) 0%, rgba(10, 9, 14, 0.45) 40%, rgba(8, 7, 11, 0.7) 100%); }
 .tv-cinema-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px); background-size: 52px 52px; mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.8), transparent 76%); }
 .tv-cinema-content { position: relative; z-index: 2; padding: 1.15rem 1.28rem 0.8rem; max-width: 46rem; }
 .tv-cinema-content-center { align-self: center; justify-self: center; text-align: center; }
@@ -1029,20 +1375,34 @@ html, body, #slidev, .slidev-layout {
 .tv-kicker-center { margin-left: auto; margin-right: auto; }
 .tv-tag-row-center { justify-content: center; }
 
-.tv-cinema-title { margin-top: 0.78rem; margin-left: auto; margin-right: auto; max-width: 12em; font-size: 3.5rem; line-height: 0.92; letter-spacing: -0.03em; animation: tv-title-enter 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tv-cinema-title {
+  margin-top: 0.78rem; margin-left: auto; margin-right: auto; max-width: 12em;
+  font-size: 3.8rem; line-height: 0.9; letter-spacing: -0.04em;
+  background: linear-gradient(
+    110deg,
+    #fff 0%, #fff 30%,
+    var(--tv-mustard) 45%,
+    var(--tv-carrot) 55%,
+    #fff 70%, #fff 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 4px 24px rgba(250, 211, 89, 0.25));
+  animation: tv-3d-title-enter 1s cubic-bezier(0.16, 1, 0.3, 1) both, tv-shimmer-sweep 5s ease-in-out 1.5s infinite;
+}
 .tv-cinema-subline { margin-top: 0.72rem; margin-left: auto; margin-right: auto; max-width: 40ch; color: rgba(253, 247, 239, 0.88); font-size: 0.86rem; animation: tv-fade-up 1.1s ease 0.3s both; }
 .tv-cinema-kpi-line { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; margin-top: 0.92rem; animation: tv-fade-up 1.2s ease 0.5s both; }
-.tv-cinema-kpi-line span { padding: 0.24rem 0.6rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(12, 10, 16, 0.4); color: rgba(253, 247, 239, 0.88); font-size: 0.68rem; line-height: 1.35; backdrop-filter: blur(8px); transition: all 0.3s ease; }
+.tv-cinema-kpi-line span { padding: 0.28rem 0.68rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(12, 10, 16, 0.5); color: rgba(253, 247, 239, 0.92); font-size: 0.7rem; line-height: 1.35; font-weight: 500;  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); transition: all 0.3s ease; }
 .tv-cinema-kpi-line span:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
 
 /* ORBIT */
 .tv-orbit-board { position: relative; min-height: 18rem; display: grid; place-items: center; width: 100%; border: 1px solid var(--tv-border); border-radius: 1.3rem; background: radial-gradient(circle at center, rgba(250, 211, 89, 0.12), transparent 38%), radial-gradient(circle at center, rgba(255, 255, 255, 0.04), transparent 58%), rgba(255, 255, 255, 0.02); overflow: hidden; }
 .tv-orbit-board::before { content: ''; position: absolute; width: 19rem; height: 19rem; border: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 50%; animation: tv-orbit-spin 28s linear infinite; }
 .tv-orbit-board::after { content: ''; position: absolute; width: 13.5rem; height: 13.5rem; border: 1px solid rgba(250, 211, 89, 0.1); border-radius: 50%; }
-.tv-orbit-core { position: relative; z-index: 2; width: min(44%, 18rem); text-align: center; padding: 0.75rem 0.82rem; border-radius: 0.95rem; background: rgba(14, 12, 19, 0.6); backdrop-filter: blur(12px); }
+.tv-orbit-core { position: relative; z-index: 2; width: min(44%, 18rem); text-align: center; padding: 0.75rem 0.82rem; border-radius: 0.95rem; background: rgba(14, 12, 19, 0.6);  }
 .tv-orbit-core h3 { margin-top: 0.62rem; font-size: 0.98rem; }
 .tv-orbit-core p { margin-top: 0.44rem; font-size: 0.73rem; }
-.tv-orbit-node { position: absolute; z-index: 3; width: auto; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.5rem; border-radius: 999px; background: rgba(11, 10, 16, 0.5); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s ease; }
+.tv-orbit-node { position: absolute; z-index: 3; width: auto; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.5rem; border-radius: 999px; background: rgba(11, 10, 16, 0.5);  border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s ease; }
 .tv-orbit-node:hover { transform: scale(1.1); border-color: rgba(250, 211, 89, 0.2); }
 .tv-orbit-node strong { font-size: 0.74rem; line-height: 1; }
 .tv-orbit-node small { color: var(--tv-text-dim); font-size: 0.66rem; }
@@ -1054,9 +1414,9 @@ html, body, #slidev, .slidev-layout {
 /* PARALLAX */
 .tv-parallax-scene { display: grid; gap: 0.76rem; }
 .tv-parallax-stack { position: relative; min-height: 17.8rem; perspective: 1320px; }
-.tv-parallax-card { --tv-level: calc(var(--tv-depth) * 1); position: absolute; inset: 0; transform-style: preserve-3d; transform: translate3d(calc(var(--tv-level) * 0.62rem), calc(var(--tv-level) * 0.34rem), calc(var(--tv-level) * 16px)) rotateX(8deg) rotateZ(calc(var(--tv-level) * -0.6deg)); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 1rem; overflow: hidden; box-shadow: 0 18px 30px rgba(0, 0, 0, 0.2); animation: tv-parallax-float 9s ease-in-out infinite; animation-delay: calc(var(--tv-level) * 0.28s); }
+.tv-parallax-card { --tv-level: calc(var(--tv-depth) * 1); position: absolute; inset: 0;  transform: translate3d(calc(var(--tv-level) * 0.62rem), calc(var(--tv-level) * 0.34rem), calc(var(--tv-level) * 16px)) rotateX(8deg) rotateZ(calc(var(--tv-level) * -0.6deg)); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 1rem; overflow: hidden; box-shadow: 0 18px 30px rgba(0, 0, 0, 0.2); animation: tv-parallax-float 9s ease-in-out infinite; animation-delay: calc(var(--tv-level) * 0.28s); }
 .tv-parallax-card img { width: 100%; height: 100%; object-fit: cover; }
-.tv-parallax-card figcaption { position: absolute; left: 0.72rem; bottom: 0.72rem; padding: 0.28rem 0.58rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 999px; background: rgba(12, 10, 16, 0.65); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tv-paper); backdrop-filter: blur(8px); }
+.tv-parallax-card figcaption { position: absolute; left: 0.72rem; bottom: 0.72rem; padding: 0.28rem 0.58rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 999px; background: rgba(12, 10, 16, 0.65); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tv-paper);  }
 .tv-parallax-legend { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .tv-parallax-legend span { padding: 0.28rem 0.6rem; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 999px; font-size: 0.66rem; color: var(--tv-paper-strong); background: rgba(255, 255, 255, 0.04); transition: all 0.3s ease; }
 .tv-parallax-legend span:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
@@ -1094,8 +1454,9 @@ html, body, #slidev, .slidev-layout {
 }
 
 @keyframes tv-title-enter {
-  0% { opacity: 0; transform: translateY(28px) scale(0.97); filter: blur(6px); }
-  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  0% { opacity: 0; transform: translateY(32px) scale(0.95);  }
+  60% {  }
+  100% { opacity: 1; transform: translateY(0) scale(1);  }
 }
 
 @keyframes tv-panel-enter {
@@ -1104,8 +1465,8 @@ html, body, #slidev, .slidev-layout {
 }
 
 @keyframes tv-card-enter {
-  0% { opacity: 0; transform: translateY(16px); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes tv-dark-enter {
@@ -1153,14 +1514,24 @@ html, body, #slidev, .slidev-layout {
   100% { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes tv-btn-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes tv-number-glow {
+  0%, 100% { text-shadow: 0 0 20px rgba(250, 211, 89, 0.15); }
+  50% { text-shadow: 0 0 40px rgba(250, 211, 89, 0.3), 0 0 80px rgba(247, 148, 29, 0.1); }
+}
+
 @keyframes tv-pulse {
   0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(247, 148, 29, 0.28); }
   50% { transform: scale(1.02); box-shadow: 0 0 1.2rem rgba(247, 148, 29, 0.2); }
 }
 
 @keyframes tv-cinema-drift {
-  0% { transform: translate3d(0, 0, 0) scale(1.02); }
-  100% { transform: translate3d(-1.8%, -1.2%, 0) scale(1.08); }
+  0% { transform: scale(1); filter: brightness(0.95); }
+  100% { transform: scale(1.03); filter: brightness(1.05); }
 }
 
 @keyframes tv-orbit-spin {
@@ -1171,6 +1542,164 @@ html, body, #slidev, .slidev-layout {
 @keyframes tv-parallax-float {
   0%, 100% { transform: translate3d(calc(var(--tv-level) * 0.62rem), calc(var(--tv-level) * 0.34rem), calc(var(--tv-level) * 16px)) rotateX(8deg) rotateZ(calc(var(--tv-level) * -0.6deg)); }
   50% { transform: translate3d(calc(var(--tv-level) * 0.48rem), calc(var(--tv-level) * 0.2rem - 0.18rem), calc(var(--tv-level) * 16px)) rotateX(8deg) rotateZ(calc(var(--tv-level) * -0.6deg)); }
+}
+
+/* ══════════════════════════════════════════════
+   3D EFFECTS & DEPTH SYSTEM
+   Cards, panels, and elements with real 3D transforms
+   ══════════════════════════════════════════════ */
+
+/* 3D entrance for panels — tilt in from distance */
+@keyframes tv-3d-panel-in {
+  0% { opacity: 0; transform: rotateY(-6deg) rotateX(4deg) translateZ(-80px) translateX(-30px); }
+  100% { opacity: 1; transform: rotateY(0) rotateX(0) translateZ(0) translateX(0); }
+}
+
+@keyframes tv-3d-panel-in-right {
+  0% { opacity: 0; transform: rotateY(6deg) rotateX(3deg) translateZ(-60px) translateX(30px); }
+  100% { opacity: 1; transform: rotateY(0) rotateX(0) translateZ(0) translateX(0); }
+}
+
+/* 3D card entrance — pop forward from behind */
+@keyframes tv-3d-card-in {
+  0% { opacity: 0; transform: rotateX(12deg) translateY(30px) translateZ(-50px); }
+  60% { transform: rotateX(-2deg) translateY(-4px) translateZ(10px); }
+  100% { opacity: 1; transform: rotateX(0) translateY(0) translateZ(0); }
+}
+
+/* 3D flip-up for kicker badges */
+@keyframes tv-3d-flip-in {
+  0% { opacity: 0; transform: rotateX(-60deg) translateY(-10px); transform-origin: bottom center; }
+  100% { opacity: 1; transform: rotateX(0) translateY(0); }
+}
+
+/* 3D title entrance with depth sweep */
+@keyframes tv-3d-title-enter {
+  0% { opacity: 0; transform: rotateX(8deg) translateY(40px) translateZ(-40px);  }
+  50% {  }
+  100% { opacity: 1; transform: rotateX(0) translateY(0) translateZ(0);  }
+}
+
+/* Continuous 3D float for hero elements */
+@keyframes tv-3d-float {
+  0%, 100% { transform: rotateX(1deg) rotateY(-0.5deg) translateY(0); }
+  33% { transform: rotateX(-0.5deg) rotateY(1deg) translateY(-6px); }
+  66% { transform: rotateX(0.5deg) rotateY(-1deg) translateY(-3px); }
+}
+
+/* 3D hover depth on cards */
+@keyframes tv-3d-hover-breathe {
+  0%, 100% { transform: rotateX(0) rotateY(0) translateZ(0); }
+  50% { transform: rotateX(0.5deg) rotateY(-0.5deg) translateZ(4px); }
+}
+
+/* Apply 3D entrance to panels */
+.tv-panel {
+  animation: tv-3d-panel-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  
+}
+
+/* Dark bands enter from right side */
+.tv-dark-band {
+  animation: tv-3d-panel-in-right 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  
+}
+
+/* Cards get 3D pop entrance */
+.tv-chip-card, .tv-stage-card, .tv-check-card,
+.tv-pillar, .tv-route-card, .tv-review-card,
+.tv-proof-support-card, .tv-step-tile, .tv-problem-card,
+.tv-bonus-card, .tv-flow-step, .tv-signal-card {
+  animation: tv-3d-card-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  
+}
+
+/* 3D hover — cards tilt toward cursor direction */
+.tv-chip-card:hover, .tv-stage-card:hover, .tv-check-card:hover,
+.tv-pillar:hover, .tv-route-card:hover, .tv-proof-support-card:hover,
+.tv-bonus-card:hover, .tv-flow-step:hover, .tv-signal-card:hover {
+  transform: rotateX(-2deg) rotateY(2deg) translateY(-6px) translateZ(12px);
+}
+
+/* Kickers get 3D flip */
+.tv-kicker {
+  animation: tv-3d-flip-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Titles get 3D depth entrance */
+.tv-title {
+  animation: tv-3d-title-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tv-title-xl {
+  animation: tv-3d-title-enter 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Image frames get subtle 3D float */
+.tv-image-frame {
+  animation: tv-3d-float 12s ease-in-out infinite, tv-image-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  
+}
+
+/* Overlay badges pop from depth */
+.tv-overlay-badge {
+  animation: tv-3d-flip-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+/* Tags stagger with 3D pop */
+.tv-tag {
+  animation: tv-3d-card-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.tv-tag-row .tv-tag:nth-child(1) { animation-delay: 0.1s; }
+.tv-tag-row .tv-tag:nth-child(2) { animation-delay: 0.18s; }
+.tv-tag-row .tv-tag:nth-child(3) { animation-delay: 0.26s; }
+.tv-tag-row .tv-tag:nth-child(4) { animation-delay: 0.34s; }
+.tv-tag-row .tv-tag:nth-child(5) { animation-delay: 0.42s; }
+
+/* Cinema hero gets continuous 3D float */
+.tv-cinema-content {
+  animation: tv-3d-float 10s ease-in-out infinite;
+  
+}
+
+/* Contract rail spans get 3D pop stagger */
+.tv-contract-rail span {
+  animation: tv-3d-card-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.tv-contract-rail span:nth-child(1) { animation-delay: 0.1s; }
+.tv-contract-rail span:nth-child(2) { animation-delay: 0.2s; }
+.tv-contract-rail span:nth-child(3) { animation-delay: 0.3s; }
+.tv-contract-rail span:nth-child(4) { animation-delay: 0.4s; }
+.tv-contract-rail span:nth-child(5) { animation-delay: 0.5s; }
+.tv-contract-rail span:nth-child(6) { animation-delay: 0.6s; }
+
+/* Stagger delays for 3D card animations */
+.tv-stage-grid > *:nth-child(1), .tv-check-grid > *:nth-child(1),
+.tv-pillars > *:nth-child(1), .tv-bonus-grid > *:nth-child(1),
+.tv-signal-grid > *:nth-child(1) { animation-delay: 0.05s; }
+
+.tv-stage-grid > *:nth-child(2), .tv-check-grid > *:nth-child(2),
+.tv-pillars > *:nth-child(2), .tv-bonus-grid > *:nth-child(2),
+.tv-signal-grid > *:nth-child(2) { animation-delay: 0.12s; }
+
+.tv-stage-grid > *:nth-child(3), .tv-check-grid > *:nth-child(3),
+.tv-pillars > *:nth-child(3), .tv-bonus-grid > *:nth-child(3),
+.tv-signal-grid > *:nth-child(3) { animation-delay: 0.19s; }
+
+.tv-stage-grid > *:nth-child(4), .tv-check-grid > *:nth-child(4),
+.tv-bonus-grid > *:nth-child(4) { animation-delay: 0.26s; }
+
+.tv-stage-grid > *:nth-child(5) { animation-delay: 0.33s; }
+.tv-stage-grid > *:nth-child(6) { animation-delay: 0.4s; }
+
+/* Bullet list items get 3D slide-in */
+.tv-bullet-list li {
+  animation: tv-3d-panel-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Quote block 3D entrance */
+.tv-quote {
+  animation: tv-3d-panel-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
 }
 
 /* ══════════════════════════════════════════════
@@ -1192,7 +1721,8 @@ html, body, #slidev, .slidev-layout {
   .tv-routing-ladder, .tv-auction-questions, .tv-runtime-beats,
   .tv-contract-rail, .tv-phase-items { display: grid; grid-template-columns: 1fr 1fr; }
 
-  .tv-cinema-title { font-size: 1.9rem; }
+  .tv-cinema-title { font-size: 2.2rem; }
+  .tv-layout-section .tv-title-xl { font-size: 2.4rem; }
   .tv-orbit-board { min-height: 20.5rem; }
   .tv-orbit-core { width: calc(100% - 2.6rem); }
   .tv-orbit-node { position: static; width: 100%; }
